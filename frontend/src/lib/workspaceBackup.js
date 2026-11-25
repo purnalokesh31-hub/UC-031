@@ -1,8 +1,9 @@
+import { assertRiceDraft, assertRiceSnapshot } from "./riceDay60.js";
 // Shared by startup, cross-tab updates and backup import. Never trust JSON shape.
 export const WORKSPACE_KEY = "cropguard.workspace.v1";
 export const RECOVERY_KEY = `${WORKSPACE_KEY}.before-restore`;
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
-export const emptyWorkspace = () => ({ version: 1, fields: [], history: [], harvests: [], draft: null, metrics: null });
+export const emptyWorkspace = () => ({ version: 1, fields: [], history: [], harvests: [], draft: null, metrics: null, riceDay60: [], riceDraft: null });
 const crops = ["Rice", "Wheat", "Maize", "Cotton", "Sugarcane", "Groundnut"];
 const features = ["N", "P", "K", "pH", "moisture", "temperature", "humidity", "rainfall"];
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -86,9 +87,22 @@ export function parseWorkspace(raw) {
       text(row.date) && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && strings(row, ["note", "updated_at"]), "harvest details or analysis reference");
   }
   scenario(data.draft);
+  // Optional additive collections keep existing v1 backups readable.
+  const riceDay60 = data.riceDay60 === undefined ? [] : data.riceDay60;
+  uniqueRecords(riceDay60, "day-60 rice");
+  const seenRice = new Map();
+  for (const record of riceDay60) {
+    assertRiceSnapshot(record);
+    if (record.inputs.amendsRecordId) {
+      const previous = seenRice.get(record.inputs.amendsRecordId);
+      requireValue(previous && previous.inputs.fieldId === record.inputs.fieldId && previous.inputs.seasonId === record.inputs.seasonId, "rice correction reference");
+    }
+    seenRice.set(record.id, record);
+  }
+  if (data.riceDraft != null) assertRiceDraft(data.riceDraft);
   // Only known top-level data crosses into application state.
   return { ...emptyWorkspace(), fields: data.fields, history: data.history, harvests: data.harvests,
-    draft: data.draft ?? null, metrics: safeMetrics(data.metrics) };
+    draft: data.draft ?? null, metrics: safeMetrics(data.metrics), riceDay60, riceDraft: data.riceDraft ?? null };
 }
 export function readWorkspace(storage) {
   let raw = null;

@@ -50,3 +50,26 @@ basis, capture timestamps and a fresh independent cohort remain outstanding.
 Current source records have already been explored; results are development evidence.
 
 Preserve pre-existing deployment edits and course-registration-management.
+
+Day-60 collection implemented locally: Rice day 60 navigation/screen; field-season,
+stable study plot/observer/source, date/area evidence, source-defined categories,
+pH provenance and dated fertilizer applications. Unknowns preserved, complete log
+validation, inclusive mineral N cutoff, no organic N inference. App baseline not
+connected to inference. Drafts plus append-only linked snapshots round-trip in
+backups; old v1 backups remain readable. Early/on-time/late capture is device-clock
+metadata, not independent prospective verification. See docs/RICE_DAY60_COLLECTION.md.
+
+Fresh measured harvest requirements defined in
+research/protocol/FRESH_RICE_HARVEST_VALIDATION.md: exact snapshot/farm/plot linkage,
+lots, weights, scale checks, planted/harvested area, grain/moisture basis, failures,
+missingness and a fresh grouped later-season cohort. Harvest UI, independent
+receipts and study registry remain next implementation work.
+
+Verification: 26 frontend tests pass; production build passed. Browser verified N
+10->20 kg/ha original/correction history, reload, backup restoration and draft
+replacement, incomplete/late labels, narrow layout (385px no horizontal overflow).
+Found and fixed cached-startup failure: complete build asset precache, versioned
+HTML/asset pairing, Vary: Origin matching for static files, immediate registration
+and visible installation status. After fix, server-stopped reload/save/reload passed
+on isolated port 4179. Screenshots: artifacts/rice-day60-*.jpg. Full network/device
+disconnection was not simulated; the test stopped the local preview server.

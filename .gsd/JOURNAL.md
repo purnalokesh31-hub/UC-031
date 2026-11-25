@@ -239,3 +239,65 @@ measured harvest outcomes, resolve input/target uncertainty, then freeze a new
 development/evaluation plan. Existing app eight-feature synthetic release schema
 does not match this model. No app inference, reserved district outcomes, source
 files or pre-existing deployment edits were changed.
+
+## Day-60 rice input collection — 25 November 2026
+
+Added frontend/src/pages/RiceDay60.jsx, domain validation/calculation in
+src/lib/riceDay60.js and styles/navigation. Data includes field/crop-season and
+stable study plot references, observer/source, plot/area verification evidence,
+actual transplant date, source-defined context codes and pH provenance. Fertilizer
+entries preserve unknown amount/date/grade/type, evidence references and organic
+status. Known subtotal is separate from complete documented N60; applications
+after the inclusive cutoff and organic N do not enter mineral N60.
+
+Snapshot saving copies field context and inputs, with UTC/local capture dates,
+timezone offset and explicitly unverified device clock. Corrections append linked
+snapshots. Missing context can be collected honestly, with gap flags. Invalid
+physical numeric edits remain recoverable drafts but cannot become snapshots.
+Added validated riceDraft/riceDay60 backup collections while retaining legacy v1
+workspace support and restoration recovery/remount behavior. Existing inference
+contracts and app model releases unchanged.
+
+Defined research/protocol/FRESH_RICE_HARVEST_VALIDATION.md and operator guidance
+docs/RICE_DAY60_COLLECTION.md. Target design retains raw measured lots, weighing
+method/calibration, planted/harvested area, grain/moisture conventions, snapshot
+linkage, assessor/capture times and failure/missingness. Cohort eligibility, farm
+grouping, freshness and practical thresholds must be predeclared. Dedicated harvest
+entry, independently verified timestamps and registry are subsequent work.
+
+Evidence:
+- `npm test` in frontend: 26 tests, 26 pass, 0 fail. Covers cutoff/leap years,
+  basal and later applications, unknown/zero distinction, acre conversion, organic
+  exclusion, complete-log conflicts, early/late capture, bounds/evidence checks,
+  snapshot copying, coordinate verification, malformed backup isolation, real
+  browser export round trip and recoverability of invalid numeric drafts.
+- `npm run build`: Vite production build passed. Build hook checks/embeds every
+  emitted asset in a content-versioned worker (24 URLs, 22 build assets observed).
+- Chrome on isolated preview port 4178: 100 kg product * 20% / 2 ha = 10 kg N/ha;
+  correcting to 200 kg adds a 20 kg N/ha snapshot and retains the 10 kg original.
+  Both survive reload. Real exported JSON copied to browser-fixtures/rice-day60-workspace.json
+  and parsed/tested. Pasted restoration replaces a deliberately altered draft,
+  restores both snapshots and reports two restored rice snapshots.
+- Browser rejects complete mineral logs with blank amount; explicit incomplete
+  snapshot retains unknown N. Corrected actual date creates a visible late-entry
+  label; all four snapshots remain after reload.
+- Found horizontal mobile overflow (526 vs 385px). Compact More navigation and
+  explicit brand dimensions fixed it: final document width and scrollWidth both
+  385px at the 390x844 viewport. More menu exposes Rice day 60; viewport reset.
+- Found blank cached startup when preview stopped. Existing worker only prefetched
+  HTML, and preview Vary: Origin prevents normal precache/module request matching.
+  Production build now precaches all assets before activation, pairs cached HTML
+  with its build, retains a previous build and ignores Vary for same-origin static
+  cache lookups. API/scan responses remain excluded. Registration starts without
+  waiting for external fonts; workspace utilities show installation status/failure.
+  Two worker/build regression tests pass. An initial test fixture path error was
+  corrected before the passing test run.
+- Final fresh installation on port 4179 shows Offline screens installed. After
+  stopping the preview process and confirming HTTP connection failure, Chrome
+  reloaded the rice screen, saved a third linked snapshot and reloaded it again.
+  This tests unavailable-origin/cache fallback, not full device network isolation.
+- Screenshots: artifacts/rice-day60-desktop.jpg, rice-day60-mobile.jpg and
+  rice-day60-cached-save.jpg. No reserved research outcomes or actual harvest labels
+  were read/created; browser records are explicitly named test records.
+
+Pre-existing deployment edits and course-registration-management were preserved.

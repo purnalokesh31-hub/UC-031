@@ -1,8 +1,21 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { writeOfflineShell } from "./build/offlineShell.js";
+
+function offlineShell() {
+  let config;
+  return { name: "complete-offline-shell", apply: "build",
+    configResolved(value) { config = value; },
+    closeBundle() {
+      writeOfflineShell(resolve(config.root, config.build.outDir), readFileSync(resolve(config.root, "public/workspace-sw.js"), "utf8"));
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), offlineShell()],
   build: {
     rollupOptions: {
       output: {

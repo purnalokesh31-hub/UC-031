@@ -43,3 +43,15 @@ source/protocol identities, fit-only preprocessing, metrics and interval rules.
 Save test predictions, calibration sizes, subgroup results, paired block-bootstrap
 comparisons, environment and run provenance. Explain limitations and app readiness.
 Do not promote a model, change app inference or read the separate district lockbox.
+
+## Day-60 rice collection (authorized)
+
+Add a dedicated local/offline rice collection screen with field-season identity,
+actual transplant date, plot area/provenance, source-defined context categories,
+pH provenance and dated fertilizer product/amount/grade evidence. Preserve missing
+values, distinguish incomplete mineral logs from confirmed none, and compute only
+documented mineral N through the inclusive cutoff. Save capture timestamps and
+append-only snapshots; integrate drafts/records into validated backups without
+breaking older workspaces. Do not connect the unvalidated baseline to inference.
+Define linked fresh measured-harvest data and independent validation requirements.
+Verify calculations, invalid inputs, backup round trips, UI persistence and layout.

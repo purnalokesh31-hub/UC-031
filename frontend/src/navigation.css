@@ -1,0 +1,18 @@
+/* Keep the expanded rice navigation usable on field-sized screens. */
+.nav-logo-wrap > .brand-mark { width: 42px; height: 42px; flex-shrink: 0; }
+.mobile-nav-toggle { display: none; }
+.topnav .nav-links { min-width: 0; }
+@media (max-width: 1050px) {
+  .nav-links .nav-secondary { display: none; }
+  .nav-more { display: block; position: relative; flex-shrink: 0; }
+  .nav-more summary { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 5px; padding: 0 8px; color: #495c56; font-size: .74rem; cursor: pointer; }
+  .nav-more-links { position: absolute; top: 100%; right: 0; min-width: 200px; display: grid; padding: 8px; background: white; border: 1px solid #dce5df; border-radius: 8px; box-shadow: 0 8px 24px #233e321a; }
+  .nav-more-links button { min-height: 48px; padding: 10px 14px; text-align: left; border: 0; background: white; color: #405c49; }
+  .nav-more-links button:hover, .nav-more-links button[aria-current=page] { background: #edf5ef; }
+  .topnav > .nav-tag { display: none; }
+}
+@media (max-width: 640px) {
+  .nav-logo-wrap > .brand-mark { width: 34px; height: 34px; }
+  .topnav .nav-links { flex-shrink: 1; }
+  .nav-links .nav-more { flex: 1; }
+}

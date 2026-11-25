@@ -5,6 +5,7 @@ import { ChevronDown, Sprout, BookOpen, Clock, Microscope, Camera, Info, Menu, X
 const NAV_ITEMS = [
   { id: "dashboard", label: "Yield analysis", icon: Sprout },
   { id: "fields", label: "My fields", icon: BookOpen },
+  { id: "rice", label: "Rice day 60", icon: BookOpen },
   { id: "history", label: "History", icon: Clock },
   { id: "research", label: "Research", icon: Microscope },
   { id: "disease", label: "Leaf scan", icon: Camera },
@@ -16,18 +17,18 @@ export default function Navbar({ page, setPage }) {
   const navContainerRef = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
-  const secondaryPages = [{ id: "research", label: "Research" }, { id: "disease", label: "Leaf scan" }, { id: "about", label: "Method & data" }];
+  const secondaryPages = [{ id: "rice", label: "Rice day 60" }, { id: "research", label: "Research" }, { id: "disease", label: "Leaf scan" }, { id: "about", label: "Method & data" }];
 
   useLayoutEffect(() => {
     const updatePill = () => {
       const activeBtn = navContainerRef.current?.querySelector(`#nav-${page}`);
-      if (activeBtn) {
+      if (activeBtn && activeBtn.offsetWidth > 0) {
         setPillStyle({
           left: activeBtn.offsetLeft,
           width: activeBtn.offsetWidth,
           opacity: 1,
         });
-      }
+      } else setPillStyle(current => ({ ...current, opacity: 0 }));
     };
     updatePill();
     window.addEventListener("resize", updatePill);

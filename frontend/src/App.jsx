@@ -8,8 +8,9 @@ import { WorkspaceStatus, useWorkspace } from "./lib/WorkspaceStore";
 const FieldNotebook = lazy(() => import("./pages/FieldNotebook"));
 const AnalysisHistory = lazy(() => import("./pages/AnalysisHistory"));
 const ResearchDashboard = lazy(() => import("./pages/ResearchDashboard"));
+const RiceDay60 = lazy(() => import("./pages/RiceDay60"));
 
-const PAGES = ["dashboard", "disease", "about", "fields", "history", "research"];
+const PAGES = ["dashboard", "disease", "about", "fields", "history", "research", "rice"];
 const readPage = () => PAGES.includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : "dashboard";
 
 class ScreenBoundary extends Component {
@@ -51,6 +52,7 @@ export default function App() {
           {visited.has("dashboard") && <div hidden={page !== "dashboard"} className={`page-slide-panel ${page === "dashboard" ? "active-page" : ""}`}><ScreenBoundary><Dashboard active={page === "dashboard"} /></ScreenBoundary></div>}
           {visited.has("disease") && <div hidden={page !== "disease"} className={`page-content scan-page page-slide-panel ${page === "disease" ? "active-page" : ""}`}><ScreenBoundary><DiseaseScan /></ScreenBoundary></div>}
           {visited.has("fields") && <div hidden={page !== "fields"} className={`page-slide-panel ${page === "fields" ? "active-page" : ""}`}><ScreenBoundary><FieldNotebook /></ScreenBoundary></div>}
+          {visited.has("rice") && <div hidden={page !== "rice"} className={`page-slide-panel ${page === "rice" ? "active-page" : ""}`}><ScreenBoundary><RiceDay60 /></ScreenBoundary></div>}
           {visited.has("history") && <div hidden={page !== "history"} className={`page-slide-panel ${page === "history" ? "active-page" : ""}`}><ScreenBoundary><AnalysisHistory /></ScreenBoundary></div>}
           {visited.has("research") && <div hidden={page !== "research"} className={`page-slide-panel ${page === "research" ? "active-page" : ""}`}><ScreenBoundary><ResearchDashboard /></ScreenBoundary></div>}
           {visited.has("about") && <div hidden={page !== "about"} className={`page-slide-panel ${page === "about" ? "active-page" : ""}`}><ScreenBoundary><About /></ScreenBoundary></div>}

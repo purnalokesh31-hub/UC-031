@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test src/lib/workspaceBackup.test.js",
+    "test": "node --test src/lib/*.test.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

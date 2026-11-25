@@ -20,6 +20,7 @@ export function WorkspaceProvider({ children }) {
   const [store, setStore] = useState(initial.data);
   const [storageError, setStorageError] = useState(initial.error);
   const [online, setOnline] = useState(navigator.onLine);
+  const [offlineStatus, setOfflineStatus] = useState(() => window.cropguardOfflineStatus || "Preparing offline screens…");
   const [restoreRequest, setRestoreRequest] = useState(null);
   const [savedAt, setSavedAt] = useState(null);
   const [location, setLocation] = useState({ status: "locating", coordinates: null, accuracy: null });
@@ -50,6 +51,12 @@ export function WorkspaceProvider({ children }) {
     } catch {
       if (request === locationRequest.current) setLocation({ status: "unavailable", coordinates: null, accuracy: null });
     }
+  }, []);
+  useEffect(() => {
+    const changed = event => setOfflineStatus(event.detail);
+    window.addEventListener("cropguard-offline-status", changed);
+    setOfflineStatus(window.cropguardOfflineStatus || "Preparing offline screens…");
+    return () => window.removeEventListener("cropguard-offline-status", changed);
   }, []);
   useEffect(() => {
     requestLocation();
@@ -108,19 +115,19 @@ export function WorkspaceProvider({ children }) {
       setRestoreRequest(null);
       // Remount forms/results so a pre-import draft cannot overwrite the restore.
       setWorkspaceRevision(value => value + 1);
-      return { success: true, count: { fields: data.fields.length, history: data.history.length, harvests: data.harvests.length } };
+      return { success: true, count: { fields: data.fields.length, history: data.history.length, harvests: data.harvests.length, rice: data.riceDay60.length } };
     } catch (err) {
       return { success: false, error: err.message || "Could not parse JSON backup file." };
     }
   }, []);
-  return <Context.Provider value={{ store, update, online, restore, restoreRequest, storageError, savedAt, location, requestLocation, importBackup, workspaceRevision, recoveryRaw }}>
+  return <Context.Provider value={{ store, update, online, offlineStatus, restore, restoreRequest, storageError, savedAt, location, requestLocation, importBackup, workspaceRevision, recoveryRaw }}>
     {children}
   </Context.Provider>;
 }
 export const useWorkspace = () => useContext(Context);
 
 export function WorkspaceStatus() {
-  const { online, storageError, savedAt, store, location, requestLocation, importBackup, recoveryRaw } = useWorkspace();
+  const { online, offlineStatus, storageError, savedAt, store, location, requestLocation, importBackup, recoveryRaw } = useWorkspace();
   const fileInputRef = useRef(null);
   const [importStatus, setImportStatus] = useState(null);
   const [pendingBackup, setPendingBackup] = useState(null);
@@ -154,7 +161,7 @@ export function WorkspaceStatus() {
   const confirmRestore = () => {
     const result = importBackup(pendingBackup.raw);
     if (result.success) {
-      setImportStatus(`Restored and saved: ${result.count.fields} fields, ${result.count.history} analyses, ${result.count.harvests} harvest logs.`);
+      setImportStatus(`Restored and saved: ${result.count.fields} fields, ${result.count.history} analyses, ${result.count.harvests} harvest logs, ${result.count.rice} day-60 rice snapshots.`);
       setPendingBackup(null);
     } else setImportStatus(`Import failed: ${result.error}. Current records were preserved.`);
   };
@@ -168,6 +175,7 @@ export function WorkspaceStatus() {
     <span>{storageError ? "Changes are in memory · export before closing" : !online ? "Offline · drafts remain on this device. Reconnect, then select Analyze yield." : savedAt ? "Saved on this device" : "Workspace stored on this device"}</span>
     <details className="workspace-utilities"><summary>Location & backup</summary><div className="workspace-backup-controls">
       <span className="workspace-location-status" role="status">{locationMessage}{["denied", "unavailable"].includes(location.status) && <button type="button" onClick={requestLocation}>Try again</button>}</span>
+      <span role="status">{offlineStatus}</span>
       <button type="button" onClick={() => downloadJSON(store, "cropguard-workspace-backup.json")}>Export backup</button>
       <input ref={fileInputRef} type="file" accept=".json,application/json" style={{ display: "none" }} onChange={handleFileChange} />
       <button type="button" onClick={() => fileInputRef.current?.click()}>Import backup</button>
@@ -178,7 +186,7 @@ export function WorkspaceStatus() {
       </details>
       {recoveryRaw !== null && <button type="button" onClick={exportPrevious}>Export previous saved data</button>}
       {pendingBackup && <section aria-label="Review backup restoration">
-        <p>Backup contains {pendingBackup.data.fields.length} fields, {pendingBackup.data.history.length} analyses and {pendingBackup.data.harvests.length} harvest logs. Restoring replaces this device's workspace and draft. The previous saved data will be preserved for export.</p>
+        <p>Backup contains {pendingBackup.data.fields.length} fields, {pendingBackup.data.history.length} analyses, {pendingBackup.data.harvests.length} harvest logs and {pendingBackup.data.riceDay60.length} day-60 rice snapshots. Restoring replaces this device's workspace and drafts. The previous saved data will be preserved for export.</p>
         <button type="button" onClick={confirmRestore}>Restore backup</button>
         <button type="button" onClick={() => setPendingBackup(null)}>Cancel restore</button>
       </section>}
