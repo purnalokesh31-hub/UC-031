@@ -172,7 +172,13 @@ new analyses on it must be labeled development work.
 
 ## Work to start next
 
-Build an AP day-60 **feature-availability table** before another training run:
+The [day-60 fertilizer and availability audit](DAY60_FEATURE_AUDIT.md) now provides
+the reconstruction and remaining gaps. It finds 1,461 usable documented-N rows,
+862 identifiable source-accounted P rows and 108 K rows, all identified K values
+zero. Only 96 rows have all three identifiable. Fourth-urea amounts are unknown
+throughout and two chronology-inconsistent rows are excluded from cutoff values.
+
+Before another training run, close the following items:
 
 - One row per observation, with cutoff derived from TDATE.
 - For each candidate input: source column, unit, event date, availability rule,
@@ -183,6 +189,11 @@ Build an AP day-60 **feature-availability table** before another training run:
 - Identify date-bounded weather that must be obtained and verify target grain basis.
 - Declare spatial/temporal development splits after checking approximate locations
   and sample counts, without choosing assignments using prediction errors.
+
+A restricted retrospective baseline may omit unavailable P/K/weather, provided
+its recorded-slot N definition, proxy inputs and retrospective assumptions are
+declared. A complete operational forecast requires the additional data listed in
+the audit. Do not shrink to the 96 complete-source-NPK cases by default.
 
 If that audit fails, the current data still support retrospective AP yield
 benchmarking. Present that task as harvest-record research rather than calling it

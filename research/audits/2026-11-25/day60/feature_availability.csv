@@ -1,0 +1,17 @@
+feature,rows_with_candidate_value,total_cohort_rows,status,remaining_gap
+transplant_date_and_cutoff,1463,1463,retrospective_dates_complete,Need actual capture timestamps for prospective use
+documented_mineral_N_day60,1461,1463,conditional_source_reconstruction,Fourth urea unknown in all rows; resolve two chronology errors; excludes unrecorded/organic N
+DAP_P2O5_contribution_day60,1461,1463,identified_contribution_only,Not total P2O5 when other P products were used
+source_accounted_P2O5_day60,862,1463,partial_cohort,SSP/TSP dates and compound P grades; unspecified-other product P excluded by source definition
+source_accounted_K2O_day60,108,1463,partial_cohort_all_identified_values_zero,MOP dates and compound K grades; unspecified-other product K excluded by source definition
+mapped_topsoil_pH,1463,1463,retrospective_context,Confirm units/coding and availability at cutoff; mapped soil is not a plot lab measurement
+variety_category,1461,1463,retrospective_context,Confirm units/coding and availability at cutoff; mapped soil is not a plot lab measurement
+irrigation_availability,1463,1463,retrospective_context,Confirm units/coding and availability at cutoff; mapped soil is not a plot lab measurement
+perceived_soil_texture,1463,1463,retrospective_context,Confirm units/coding and availability at cutoff; mapped soil is not a plot lab measurement
+perceived_drainage,1463,1463,retrospective_context,Confirm units/coding and availability at cutoff; mapped soil is not a plot lab measurement
+published_approximate_location,1463,1463,coarse_context_only,Rounded cells are not precise plots or confirmed farm IDs
+date_bounded_weather,0,1463,missing_or_unverified,Need available daily data through cutoff; annual totals are future information
+measured_field_soil_moisture,0,1463,missing_or_unverified,No matching field measurement in source
+event_capture_timestamps,0,1463,missing_or_unverified,Reported application day does not prove the record existed at forecast time
+verified_farm_identity,0,1463,missing_or_unverified,"Merged_ID identifies observations, not demonstrated independent farms"
+verified_harvest_measurement_and_grain_basis,0,1463,missing_or_unverified,"Need measurement method, grain basis, moisture and new independent measured harvests"

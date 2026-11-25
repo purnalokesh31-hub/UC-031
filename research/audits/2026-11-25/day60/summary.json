@@ -1,0 +1,213 @@
+{
+  "audit_date": "2026-11-25",
+  "cutoff": "day <= 60 inclusive; planting applications at day 0",
+  "rows": 1463,
+  "source_md5": "c7223de8068f16284f3768408f1730a0",
+  "arithmetic_tolerance": {
+    "value": 1e-06,
+    "plot_component_unit": "kg N",
+    "rate_unit": "kg N/ha"
+  },
+  "N_coefficients": {
+    "urea": 0.46,
+    "DAP": 0.18,
+    "NPK_NPKS_other": "source N_in_* fractions; not inferred P/K grades"
+  },
+  "full_season_reconciliation": {
+    "urea": {
+      "max_absolute_error": 5.684341886080802e-14,
+      "rows_within_tolerance": 1463
+    },
+    "dap": {
+      "max_absolute_error": 2.842170943040401e-14,
+      "rows_within_tolerance": 1463
+    },
+    "npk": {
+      "max_absolute_error": 0.0,
+      "rows_within_tolerance": 1463
+    },
+    "npks": {
+      "max_absolute_error": 8.881784197001252e-16,
+      "rows_within_tolerance": 1463
+    },
+    "other": {
+      "max_absolute_error": 1.4210854715202004e-14,
+      "rows_within_tolerance": 1463
+    },
+    "total": {
+      "max_absolute_error": 5.684341886080802e-14,
+      "rows_within_tolerance": 1463
+    },
+    "rate": {
+      "max_absolute_error": 5.400124791776761e-13,
+      "rows_within_tolerance": 1463
+    }
+  },
+  "documented_N60_available_rows": 1461,
+  "documented_N60_summary_kg_ha": {
+    "min": 0.0,
+    "median": 116.13935000000009,
+    "max": 392.4027399999999
+  },
+  "recorded_late_N_rows": 317,
+  "P60_source_accounted_available_rows": 862,
+  "K60_source_accounted_available_rows": 108,
+  "joint_documented_N_and_source_accounted_PK_rows": 96,
+  "organic_product_records": {
+    "positive_amount_rows": 486,
+    "missing_amount_rows": 123,
+    "organic_N_reconstructed": false
+  },
+  "seasonal_grade_diagnostics_only": {
+    "SSP_implied_P2O5_fraction_counts": {
+      "0.18": 81
+    },
+    "MOP_implied_K2O_fraction_counts": {
+      "0.6": 837
+    },
+    "used_for_day60_feature_construction": false
+  },
+  "P_unknown_reasons": {
+    "compound_P_grade_not_explicit": 518,
+    "SSP_TSP_timing_missing": 114
+  },
+  "K_unknown_reasons": {
+    "MOP_timing_missing": 1303,
+    "compound_K_grade_not_explicit": 518
+  },
+  "flags": {
+    "fourth_urea_slot_missing": 1463,
+    "application_after_recorded_harvest": 2
+  },
+  "events": {
+    "BUREA": {
+      "positive_rows": 550,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "FTDUREA": {
+      "positive_rows": 1126,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 2,
+      "after_harvest_rows": 0
+    },
+    "STDUREA": {
+      "positive_rows": 1173,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 121,
+      "after_harvest_rows": 0
+    },
+    "TTDUREA": {
+      "positive_rows": 343,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 181,
+      "after_harvest_rows": 1
+    },
+    "BDAP": {
+      "positive_rows": 904,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "FTDDAP": {
+      "positive_rows": 472,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "STDDAP": {
+      "positive_rows": 69,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "TTDDAP": {
+      "positive_rows": 15,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 5,
+      "after_harvest_rows": 0
+    },
+    "BNPK": {
+      "positive_rows": 14,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "FTDNPK": {
+      "positive_rows": 268,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "STDNPK": {
+      "positive_rows": 64,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 1,
+      "after_harvest_rows": 0
+    },
+    "TTDNPK": {
+      "positive_rows": 9,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 8,
+      "after_harvest_rows": 0
+    },
+    "BNPKS": {
+      "positive_rows": 46,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "FTDNPKS": {
+      "positive_rows": 156,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "STDNPKS": {
+      "positive_rows": 133,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "TTDNPKS": {
+      "positive_rows": 2,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 1,
+      "after_harvest_rows": 0
+    },
+    "BOFERTAT": {
+      "positive_rows": 53,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "FTDOFERTAT": {
+      "positive_rows": 68,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 0,
+      "after_harvest_rows": 0
+    },
+    "STDOFERTAT": {
+      "positive_rows": 124,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 7,
+      "after_harvest_rows": 0
+    },
+    "TTDOFERTAT": {
+      "positive_rows": 39,
+      "positive_missing_day_rows": 0,
+      "after_day60_rows": 19,
+      "after_harvest_rows": 1
+    }
+  },
+  "limitations": [
+    "Fourth urea amount is missing, not an observed zero: N60 covers documented source-accounted slots only.",
+    "Agreement with derived source totals is internal arithmetic consistency, not independent measurement validation.",
+    "No per-event capture timestamps establish prospective availability.",
+    "No daily weather feature set or verified harvest grain/moisture basis has been prepared.",
+    "Audit columns, seasonal totals and post-cutoff quantities must never be model predictors."
+  ],
+  "model_fit": false,
+  "reserved_district_data_read": false
+}

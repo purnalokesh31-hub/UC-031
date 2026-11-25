@@ -22,3 +22,10 @@ Audit existing rice sources and codebook, reproduce cohort counts, inspect saved
 evaluation evidence, and document a realistic proposed prediction contract. Keep
 source files and model releases unchanged. Do not read or score the district
 pilot's reserved outcomes, train a model, or contact data owners in this step.
+
+## Day-60 availability audit (authorized)
+
+Reconstruct documented AP fertilizer contributions through day 60, reconcile
+full-season source components, flag missing timing/grades and chronology errors,
+and publish availability tables and a training-readiness assessment. Source data,
+model releases and district lockboxes remain unchanged. Do not fit models.

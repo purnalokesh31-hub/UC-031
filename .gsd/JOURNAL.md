@@ -134,3 +134,39 @@ No model was fitted, no new weather was downloaded, no source data/model release
 was changed, and no district reserved outcomes were inspected. Unrelated deployment
 edits remain excluded. The next action is an as-of-day-60 feature availability and
 fertilizer reconciliation audit, followed by a declared development protocol.
+
+## Day-60 fertilizer reconstruction — 25 November 2026
+
+Executed research/audit_day60_features.py against the same source checksum and
+1,463-row AP cohort. New report: research/DAY60_FEATURE_AUDIT.md. Outputs under
+research/audits/2026-11-25/day60 include a 1,463-row hashed-key audit CSV, a
+16-entry feature-availability CSV and an aggregate summary JSON. No targets or
+precise coordinates are included in the new per-record CSV.
+
+Observed counts: documented N60 available 1,461; source-accounted P60 available
+862; K60 available 108 (all zero); joint availability 96. Two records have an
+application after their recorded harvest. Fourth-urea amounts are NA for all
+1,463; that slot was flagged rather than represented as an observed zero.
+
+All 1,463 rows reconcile the standard dose slots to each of five supplied N
+components, Total_N and N_kg_ha within 1e-6 tolerance. Maximum total difference:
+5.68e-14 kg/plot. Maximum rate difference: 5.40e-13 kg/ha. N through cutoff plus
+post-cutoff N also reconciles. There are 317 records with any recorded mineral N
+after day 60 (the previous 300 counted urea only). Component agreement is internal
+arithmetic consistency, not evidence that missing doses were physically absent.
+
+Other gaps: 114 SSP/TSP users lack application dates; 1,303 MOP users lack dates;
+518 compound users lack explicit P/K grades. Organic product counts are 486
+positive, 123 missing; organic N was not inferred. Isolated seasonal diagnostics
+imply SSP P2O5 fraction 0.18 in 81 records; this was not used to construct a
+cutoff feature and needs source-grade/formula confirmation.
+
+Validation command: `.venv/Scripts/python.exe -X utf8 -m unittest discover -s research/tests -p test_day60_features.py -v`.
+Result: 4 tests passed, covering inclusive cutoff, missing versus zero amounts,
+positive-dose timing, and invalid nutrient fractions. Additional row-count,
+hashed-key uniqueness, blank-exclusion and all-seven-reconciliation assertions
+passed. Generation reconciles the source hash, cohort and arithmetic before output.
+
+No models were trained or changed, no weather data were fetched, and no district
+lockboxes were read. Next action: declare a restricted retrospective feature/split
+protocol or obtain the missing timing/grades before attempting the fuller input set.
