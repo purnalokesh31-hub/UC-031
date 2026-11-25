@@ -60,12 +60,24 @@ model has no validated mapping from growing-period aggregates to its features.
   or cross-device sync. Keep the same host and port: `localhost` and `127.0.0.1`
   have separate browser storage.
 - Use **Export backup** regularly. Individual analyses and harvest/history
-  records can also be exported as JSON. Use **Import backup** under Location & backup to restore previously exported workspace backups.
+  records can also be exported as JSON. Choose **Import backup**, select a workspace
+  JSON file, review the counts, then select **Restore backup**. **Restore from
+  pasted JSON** uses the same validation if file selection is unavailable.
+  Restoration replaces the workspace and draft; cancel at the preview to retain
+  current records. The previous saved text is preserved locally and downloadable
+  with **Export previous saved data**, including when saved data was unreadable.
+  Invalid records, duplicate IDs and unsupported versions are rejected before
+  replacement. A failed save does not report a successful restoration. Keep
+  external backups: the local recovery copy is replaced by the next restoration.
+  Restoring requires enough browser storage for that recovery copy; if space is
+  insufficient, export current records and free storage before retrying.
 - Input drafts save as you edit, including while offline. Predictions, weather
   retrieval, research loading and circuit calculations require the backend.
 - The service worker caches the application shell and visited assets. Previously
   visited screens can reopen offline once their assets are cached. A first visit
-  still needs the server. Reconnect and explicitly select **Analyze yield**;
+  still needs the server. Opening an uncached screen while disconnected displays
+  a recovery message and keeps navigation available. Reconnect and reload that
+  screen to retry its download. Reconnect and explicitly select **Analyze yield**;
   requests are not silently queued or submitted.
 - Storage failures show a visible warning. Export in-memory work before closing
   if storage is unavailable or full. Browser data clearing removes local records.

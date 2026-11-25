@@ -2,9 +2,9 @@
 .nav-more { display: none; }
 .workspace-save-status { background: #f8faf8; position: relative; gap: 4px 16px; }
 .workspace-utilities { margin-left: auto; font-size: .74rem; }
-.workspace-utilities summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; gap: 8px; color: #466455; }
-.workspace-utilities summary::after { content: '+'; font-size: 1rem; }
-.workspace-utilities[open] summary::after { content: '−'; }
+.workspace-utilities > summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; gap: 8px; color: #466455; }
+.workspace-utilities > summary::after { content: '+'; font-size: 1rem; }
+.workspace-utilities[open] > summary::after { content: '−'; }
 .workspace-utilities > div { position: absolute; z-index: 90; right: max(24px, calc((100vw - 1240px) / 2)); top: 100%; width: min(360px, calc(100vw - 32px)); padding: 18px; border: 1px solid #dce5df; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 8px 24px #233e3212; }
 .workspace-utilities .workspace-location-status { display: flex; width: 100%; line-height: 1.65; margin-bottom: 8px; }
 .workspace-location-status::before { display: none; }
@@ -201,3 +201,24 @@
   .unit-toggle button { min-height: 44px; }
   #field-form, #yield-result { scroll-margin-top: 120px; }
 }
+
+
+/* Backup preview remains readable and scrollable on short/mobile viewports. */
+.workspace-utilities > .workspace-backup-controls {
+  display: flex; flex-direction: column; gap: 12px;
+  max-height: calc(100dvh - 160px); overflow-y: auto; overflow-wrap: anywhere;
+}
+.workspace-backup-controls p { margin: 0 0 10px; line-height: 1.6; }
+.workspace-backup-controls label { display: block; margin-top: 10px; }
+.workspace-backup-controls textarea {
+  display: block; width: 100%; min-height: 110px; max-height: 200px; resize: vertical;
+  margin: 8px 0; padding: 10px; border: 1px solid #c8d8ce; border-radius: 6px;
+  font: .75rem/1.5 monospace; color: #233e32; background: #fff; box-sizing: border-box;
+}
+.workspace-save-status .workspace-backup-controls button {
+  display: block; width: 100%; padding: 10px 12px; border: 1px solid #c8d8ce;
+  border-radius: 6px; background: #f4f8f5; color: #24533e; text-decoration: none;
+  text-align: center; font: inherit; cursor: pointer;
+}
+.workspace-backup-controls section button + button { margin-top: 8px; }
+.workspace-backup-controls details > summary { cursor: pointer; min-height: 36px; }

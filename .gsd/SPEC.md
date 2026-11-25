@@ -12,3 +12,6 @@ Scope authorized by the user: scan current code and implement step 1 stability f
 - Verify with backend regression tests, actual inference smoke checks, and a frontend production build.
 
 No new trained models, external deployment, or changes to scientific claims of field accuracy.
+
+## Browser follow-up (authorized)
+Verify field save/edit/reload, backup export/restore/rejection, and offline shell/draft persistence. Repair confirmed issues, preserve existing records, and capture browser evidence.

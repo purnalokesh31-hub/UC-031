@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-const KEY = "cropguard.workspace.v1";
-const empty = () => ({ version: 1, fields: [], history: [], harvests: [], draft: null, metrics: null });
+import { WORKSPACE_KEY as KEY, MAX_BACKUP_BYTES, emptyWorkspace, parseWorkspace, readWorkspace, persistRestoration } from "./workspaceBackup";
 const Context = createContext(null);
 export const newId = () => crypto.randomUUID();
 export const toHectares = (area, unit) => Number(area) / (unit === "acre" ? 2.471053814671653 : 1);
@@ -12,14 +11,12 @@ export function downloadJSON(value, name) {
 }
 export function WorkspaceProvider({ children }) {
   const [initial] = useState(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (!raw) return { data: empty(), error: null };
-      const value = JSON.parse(raw);
-      if (value.version !== 1 || ![value.fields, value.history, value.harvests].every(Array.isArray)) throw Error();
-      return { data: { ...empty(), ...value }, error: null };
-    } catch { return { data: empty(), error: "Saved workspace could not be read. Existing storage has not been overwritten. Export your current work before leaving." }; }
+    try { return readWorkspace(window.localStorage); }
+    catch { return { data: emptyWorkspace(), error: "Browser storage is unavailable. Export your work before leaving.", raw: null }; }
   });
+  const [workspaceRevision, setWorkspaceRevision] = useState(0);
+  const [recoveryRaw, setRecoveryRaw] = useState(initial.raw);
+  const blockedWrites = useRef(Boolean(initial.error));
   const [store, setStore] = useState(initial.data);
   const [storageError, setStorageError] = useState(initial.error);
   const [online, setOnline] = useState(navigator.onLine);
@@ -63,14 +60,14 @@ export function WorkspaceProvider({ children }) {
     // Merge against the latest persisted records when another tab has written.
     if (!failedSave.current) {
       try {
-        const latest = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (latest?.version === 1 && [latest.fields, latest.history, latest.harvests].every(Array.isArray)) current = latest;
+        const raw = localStorage.getItem(KEY);
+        if (raw !== null) current = parseWorkspace(raw);
       } catch { /* Keep the in-memory workspace if storage becomes unavailable. */ }
     }
     const next = { ...current, ...change(current) };
     currentStore.current = next;
     setStore(next);
-    if (initial.error) return; // Preserve unreadable data for recovery.
+    if (blockedWrites.current) return; // Only a successful explicit restore unlocks saving.
     try {
       localStorage.setItem(KEY, JSON.stringify(next)); failedSave.current = false;
       setStorageError(null); setSavedAt(new Date());
@@ -78,13 +75,12 @@ export function WorkspaceProvider({ children }) {
       failedSave.current = true;
       setStorageError("This device could not save your changes. Export a backup before closing the page; browser storage may be full or disabled.");
     }
-  }, [initial]);
+  }, []);
   useEffect(() => {
     const synchronize = event => {
       if (event.key !== KEY || !event.newValue || failedSave.current) return;
       try {
-        const next = JSON.parse(event.newValue);
-        if (next.version !== 1 || ![next.fields, next.history, next.harvests].every(Array.isArray)) return;
+        const next = parseWorkspace(event.newValue);
         currentStore.current = next; setStore(next);
       } catch { /* Ignore malformed events without discarding local work. */ }
     };
@@ -101,32 +97,34 @@ export function WorkspaceProvider({ children }) {
   }, [update]);
   const importBackup = useCallback(rawText => {
     try {
-      const data = JSON.parse(rawText);
-      if (data.version !== 1 || ![data.fields, data.history, data.harvests].every(Array.isArray)) {
-        throw new Error("Invalid backup format. File must contain fields, history, and harvests arrays.");
-      }
-      update(current => ({
-        ...current,
-        fields: data.fields,
-        history: data.history,
-        harvests: data.harvests,
-        draft: data.draft || current.draft,
-      }));
+      const { data, previous } = persistRestoration(localStorage, rawText);
+      currentStore.current = data;
+      blockedWrites.current = false;
+      failedSave.current = false;
+      setStore(data);
+      setRecoveryRaw(previous);
+      setStorageError(null);
+      setSavedAt(new Date());
+      setRestoreRequest(null);
+      // Remount forms/results so a pre-import draft cannot overwrite the restore.
+      setWorkspaceRevision(value => value + 1);
       return { success: true, count: { fields: data.fields.length, history: data.history.length, harvests: data.harvests.length } };
     } catch (err) {
       return { success: false, error: err.message || "Could not parse JSON backup file." };
     }
-  }, [update]);
-  return <Context.Provider value={{ store, update, online, restore, restoreRequest, storageError, savedAt, location, requestLocation, importBackup }}>
+  }, []);
+  return <Context.Provider value={{ store, update, online, restore, restoreRequest, storageError, savedAt, location, requestLocation, importBackup, workspaceRevision, recoveryRaw }}>
     {children}
   </Context.Provider>;
 }
 export const useWorkspace = () => useContext(Context);
 
 export function WorkspaceStatus() {
-  const { online, storageError, savedAt, store, location, requestLocation, importBackup } = useWorkspace();
+  const { online, storageError, savedAt, store, location, requestLocation, importBackup, recoveryRaw } = useWorkspace();
   const fileInputRef = useRef(null);
   const [importStatus, setImportStatus] = useState(null);
+  const [pendingBackup, setPendingBackup] = useState(null);
+  const [pastedBackup, setPastedBackup] = useState("");
   const locationMessage = {
     locating: "Finding your location…",
     ready: "Location ready for new fields",
@@ -134,30 +132,56 @@ export function WorkspaceStatus() {
     unavailable: "Location unavailable · enter coordinates in My fields",
   }[location.status];
 
+  const reviewBackup = raw => {
+    setPendingBackup(null); setImportStatus(null);
+    try {
+      const data = parseWorkspace(raw);
+      setPendingBackup({ raw, data });
+    } catch (error) { setImportStatus(`Import failed: ${error.message}`); }
+  };
   const handleFileChange = event => {
     const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      const res = importBackup(e.target.result);
-      if (res.success) {
-        setImportStatus(`Restored: ${res.count.fields} fields, ${res.count.history} analyses, ${res.count.harvests} harvest logs.`);
-      } else {
-        setImportStatus(`Import failed: ${res.error}`);
-      }
-      setTimeout(() => setImportStatus(null), 8000);
-    };
-    reader.readAsText(file);
     event.target.value = "";
+    setPendingBackup(null); setImportStatus(null);
+    if (!file) return;
+    if (file.size > MAX_BACKUP_BYTES) { setImportStatus("Import failed: maximum backup size is 10 MB."); return; }
+    const reader = new FileReader();
+    reader.onload = () => reviewBackup(reader.result);
+    reader.onerror = () => setImportStatus("Import failed: the file could not be read. Try selecting it again.");
+    reader.onabort = () => setImportStatus("Import cancelled. Existing records were preserved.");
+    reader.readAsText(file);
+  };
+  const confirmRestore = () => {
+    const result = importBackup(pendingBackup.raw);
+    if (result.success) {
+      setImportStatus(`Restored and saved: ${result.count.fields} fields, ${result.count.history} analyses, ${result.count.harvests} harvest logs.`);
+      setPendingBackup(null);
+    } else setImportStatus(`Import failed: ${result.error}. Current records were preserved.`);
+  };
+  const exportPrevious = () => {
+    const url = URL.createObjectURL(new Blob([recoveryRaw], { type: "application/json" }));
+    const link = document.createElement("a"); link.href = url; link.download = "cropguard-previous-workspace.json"; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return <aside className="workspace-save-status" aria-live="polite">
     <span>{storageError ? "Changes are in memory · export before closing" : !online ? "Offline · drafts remain on this device. Reconnect, then select Analyze yield." : savedAt ? "Saved on this device" : "Workspace stored on this device"}</span>
-    <details className="workspace-utilities"><summary>Location & backup</summary><div>
+    <details className="workspace-utilities"><summary>Location & backup</summary><div className="workspace-backup-controls">
       <span className="workspace-location-status" role="status">{locationMessage}{["denied", "unavailable"].includes(location.status) && <button type="button" onClick={requestLocation}>Try again</button>}</span>
       <button type="button" onClick={() => downloadJSON(store, "cropguard-workspace-backup.json")}>Export backup</button>
       <input ref={fileInputRef} type="file" accept=".json,application/json" style={{ display: "none" }} onChange={handleFileChange} />
       <button type="button" onClick={() => fileInputRef.current?.click()}>Import backup</button>
+      <details><summary>Restore from pasted JSON</summary>
+        <p>If file selection is unavailable, paste the contents of your exported workspace backup.</p>
+        <label>Backup JSON<textarea value={pastedBackup} onChange={event => setPastedBackup(event.target.value)} /></label>
+        <button type="button" onClick={() => reviewBackup(pastedBackup)}>Review pasted backup</button>
+      </details>
+      {recoveryRaw !== null && <button type="button" onClick={exportPrevious}>Export previous saved data</button>}
+      {pendingBackup && <section aria-label="Review backup restoration">
+        <p>Backup contains {pendingBackup.data.fields.length} fields, {pendingBackup.data.history.length} analyses and {pendingBackup.data.harvests.length} harvest logs. Restoring replaces this device's workspace and draft. The previous saved data will be preserved for export.</p>
+        <button type="button" onClick={confirmRestore}>Restore backup</button>
+        <button type="button" onClick={() => setPendingBackup(null)}>Cancel restore</button>
+      </section>}
       {importStatus && <span className="workspace-import-status" role="status">{importStatus}</span>}
     </div></details>
     {storageError && <p role="alert">{storageError}</p>}

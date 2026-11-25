@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "fields": [
+    {
+      "name": "Stability test field",
+      "location": "",
+      "area": "3",
+      "areaUnit": "ha",
+      "latitude": "",
+      "longitude": "",
+      "start": "",
+      "end": "",
+      "id": "526946fc-a700-4acb-b6e5-ee56d63eff2c",
+      "weather": null,
+      "scenario": null,
+      "updated_at": "2026-11-25T05:10:59.285Z"
+    }
+  ],
+  "history": [],
+  "harvests": [],
+  "draft": null,
+  "metrics": null
+}

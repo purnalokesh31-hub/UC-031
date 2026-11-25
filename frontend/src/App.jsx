@@ -1,10 +1,10 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { Component, useEffect, useState, lazy, Suspense } from "react";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const About = lazy(() => import("./pages/About"));
 const DiseaseScan = lazy(() => import("./pages/DiseaseScan"));
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { WorkspaceStatus } from "./lib/WorkspaceStore";
+import { WorkspaceStatus, useWorkspace } from "./lib/WorkspaceStore";
 const FieldNotebook = lazy(() => import("./pages/FieldNotebook"));
 const AnalysisHistory = lazy(() => import("./pages/AnalysisHistory"));
 const ResearchDashboard = lazy(() => import("./pages/ResearchDashboard"));
@@ -12,7 +12,21 @@ const ResearchDashboard = lazy(() => import("./pages/ResearchDashboard"));
 const PAGES = ["dashboard", "disease", "about", "fields", "history", "research"];
 const readPage = () => PAGES.includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : "dashboard";
 
+class ScreenBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (this.state.failed) return <section className="page-content feature-card" role="alert">
+      <h1>This screen could not be opened</h1>
+      <p>It may not be saved for offline use yet. Your saved fields and drafts are preserved. You can use another visited screen, or reconnect and reload.</p>
+      <button type="button" className="btn-primary" onClick={() => window.location.reload()}>Reload this screen</button>
+    </section>;
+    return this.props.children;
+  }
+}
+
 export default function App() {
+  const { workspaceRevision } = useWorkspace();
   const [page, updatePage] = useState(readPage);
   const [visited, setVisited] = useState(() => new Set([readPage()]));
   useEffect(() => {
@@ -32,14 +46,14 @@ export default function App() {
       <button className="skip-link" onClick={() => document.getElementById("app-content")?.focus()}>Skip to content</button>
       <Navbar page={page} setPage={setPage} />
       <WorkspaceStatus />
-      <div id="app-content" tabIndex={-1} className="app-content">
+      <div key={workspaceRevision} id="app-content" tabIndex={-1} className="app-content">
         <Suspense fallback={<p className="page-content" role="status">Loading…</p>}>
-          {visited.has("dashboard") && <div hidden={page !== "dashboard"} className={`page-slide-panel ${page === "dashboard" ? "active-page" : ""}`}><Dashboard active={page === "dashboard"} /></div>}
-          {visited.has("disease") && <div hidden={page !== "disease"} className={`page-content scan-page page-slide-panel ${page === "disease" ? "active-page" : ""}`}><DiseaseScan /></div>}
-          {visited.has("fields") && <div hidden={page !== "fields"} className={`page-slide-panel ${page === "fields" ? "active-page" : ""}`}><FieldNotebook /></div>}
-          {visited.has("history") && <div hidden={page !== "history"} className={`page-slide-panel ${page === "history" ? "active-page" : ""}`}><AnalysisHistory /></div>}
-          {visited.has("research") && <div hidden={page !== "research"} className={`page-slide-panel ${page === "research" ? "active-page" : ""}`}><ResearchDashboard /></div>}
-          {visited.has("about") && <div hidden={page !== "about"} className={`page-slide-panel ${page === "about" ? "active-page" : ""}`}><About /></div>}
+          {visited.has("dashboard") && <div hidden={page !== "dashboard"} className={`page-slide-panel ${page === "dashboard" ? "active-page" : ""}`}><ScreenBoundary><Dashboard active={page === "dashboard"} /></ScreenBoundary></div>}
+          {visited.has("disease") && <div hidden={page !== "disease"} className={`page-content scan-page page-slide-panel ${page === "disease" ? "active-page" : ""}`}><ScreenBoundary><DiseaseScan /></ScreenBoundary></div>}
+          {visited.has("fields") && <div hidden={page !== "fields"} className={`page-slide-panel ${page === "fields" ? "active-page" : ""}`}><ScreenBoundary><FieldNotebook /></ScreenBoundary></div>}
+          {visited.has("history") && <div hidden={page !== "history"} className={`page-slide-panel ${page === "history" ? "active-page" : ""}`}><ScreenBoundary><AnalysisHistory /></ScreenBoundary></div>}
+          {visited.has("research") && <div hidden={page !== "research"} className={`page-slide-panel ${page === "research" ? "active-page" : ""}`}><ScreenBoundary><ResearchDashboard /></ScreenBoundary></div>}
+          {visited.has("about") && <div hidden={page !== "about"} className={`page-slide-panel ${page === "about" ? "active-page" : ""}`}><ScreenBoundary><About /></ScreenBoundary></div>}
         </Suspense>
       </div>
       <Footer setPage={setPage} />
