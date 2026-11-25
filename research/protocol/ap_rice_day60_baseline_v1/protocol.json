@@ -1,0 +1,454 @@
+{
+  "protocol_id": "ap-rice-day60-baseline-v1",
+  "frozen_on": "2026-11-25",
+  "stage": "retrospective_development",
+  "previously_explored_source": true,
+  "independent_final_test": false,
+  "model_fit": false,
+  "source_md5": "c7223de8068f16284f3768408f1730a0",
+  "audit_csv_sha256_canonical_lf": "86b1bae3b6c2b6e14b88496889e5f7f2b003d901a17ebf23607ed7f9f212e37b",
+  "reconstruction_code_sha256_canonical_lf": "556c39e75c0cf8443f6f48b0df281245ca6de9e6ab4ca98826ce2fb7368efd54",
+  "freeze_code_sha256_canonical_lf": "c6942f67a1ddbe7afcfe53dd7b409026ceaa3990f574e0132ef9c919cbe39541",
+  "assignment_csv_sha256_canonical_lf": "1ea9efc4135851d26a93f9ba31f0c18b289b068f118628eaed1ac84db6836511",
+  "feature_contract": {
+    "raw_concepts": [
+      "documented_mineral_N_day60",
+      "mapped_topsoil_pH",
+      "transplant_date",
+      "variety_category",
+      "perceived_soil_texture",
+      "perceived_drainage",
+      "irrigation_availability_code"
+    ],
+    "numeric": [
+      "n60_documented_mineral_kg_ha",
+      "SoilGrids_phh2o",
+      "transplant_doy_sin",
+      "transplant_doy_cos"
+    ],
+    "categorical": [
+      "VARTYPE",
+      "SOILTEX",
+      "DCLASS",
+      "IRRIAVA"
+    ],
+    "calendar_formula": "angle=2*pi*(day_of_year-1)/(366 if leap year else 365); emit sin(angle),cos(angle)",
+    "missing_category": "__missing__",
+    "numeric_imputation": "fit-only median",
+    "encoding": "fit-only one-hot, unknown categories ignored; no global encoding fit",
+    "target": "source yield_kg_ha / 100, q/ha; no target imputation",
+    "excluded": [
+      "P2O5_ha",
+      "K2O_ha",
+      "DAP-P partial contribution",
+      "seasonal N",
+      "post-cutoff N",
+      "all audit_* fields",
+      "harvest date/durations",
+      "annual precipitation",
+      "PFPn",
+      "organic amount",
+      "raw coordinates",
+      "IDs",
+      "year",
+      "plot area as predictor",
+      "demographics",
+      "sale price"
+    ],
+    "N_limitation": "Recorded source slots only; fourth urea unknown for all rows; no organic N included"
+  },
+  "fixed_recipes": {
+    "median": {
+      "strategy": "fit-partition target median; no inputs"
+    },
+    "ridge": {
+      "alpha": 1.0,
+      "solver": "svd",
+      "numeric_scaling": "fit-only StandardScaler"
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 1.0,
+      "bootstrap": true,
+      "random_state": 20261125,
+      "n_jobs": 1
+    }
+  },
+  "predeclared_ablation": "Repeat ridge and random_forest without documented N; same rows, splits and settings",
+  "hyperparameter_search": false,
+  "automatic_model_promotion": false,
+  "preprocessing_fit_scope": "fit rows only; calibration and evaluation never fit imputers, encoders, scalers or estimators",
+  "prediction_postprocessing": "no clipping predictions or interval endpoints; report invalid/negative outputs",
+  "subgroup_reports": [
+    "year",
+    "variety_category",
+    "irrigation_code",
+    "missing_or_unknown_category",
+    "temporal_block_exposure"
+  ],
+  "spatial_rule": "Decimal floor(latitude/resolution), floor(longitude/resolution), origin 0; hash namespaced block; size-descending greedy row balancing; tie by block hash, then fold load/block count/index",
+  "spatial_role_rule": "test fold f; calibration fold (f+1)%5; remaining three folds fit",
+  "primary_spatial_resolution_degrees": "0.1",
+  "predeclared_resolution_sensitivity_degrees": "0.2",
+  "temporal_rule": "fit/calibration in 2017-2018, early fold0 calibration; test all 2019; labels must predate earliest 2019 cutoff",
+  "temporal_joint_diagnostic": "Subset the same 2019 predictions to blocks absent in all earlier years; do not refit or call it independent replication",
+  "interval": {
+    "nominal_level": 0.9,
+    "method": "absolute-residual split conformal",
+    "rank": "ceil((n_cal+1)*0.9), 1-based; unavailable if rank>n_cal",
+    "guarantee": "none asserted under spatial clustering or temporal shift"
+  },
+  "metrics": {
+    "primary": "MAE q/ha",
+    "secondary": [
+      "RMSE",
+      "R2",
+      "mean(pred-actual)",
+      "coverage90",
+      "mean interval width"
+    ],
+    "spatial_aggregation": "pooled once-per-row test predictions; also equal-block MAE; report each fold",
+    "uncertainty": "1000 paired block-bootstrap replicates, seed20261125, descriptive 95% percentile intervals; not external-validity evidence"
+  },
+  "summary": {
+    "rows": 1461,
+    "excluded_rows": [
+      {
+        "row_key": "ea5a9f03d00d1cb3",
+        "reason": "application_after_recorded_harvest"
+      },
+      {
+        "row_key": "e0f2c301bc455818",
+        "reason": "application_after_recorded_harvest"
+      }
+    ],
+    "years": {
+      "2017": 13,
+      "2018": 1232,
+      "2019": 216
+    },
+    "spatial": {
+      "spatial_01_0": {
+        "fit": {
+          "rows": 876,
+          "blocks": 129,
+          "years": {
+            "2017": 13,
+            "2018": 750,
+            "2019": 113
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 42,
+          "years": {
+            "2018": 235,
+            "2019": 57
+          }
+        },
+        "test": {
+          "rows": 293,
+          "blocks": 43,
+          "years": {
+            "2018": 247,
+            "2019": 46
+          }
+        }
+      },
+      "spatial_01_1": {
+        "fit": {
+          "rows": 877,
+          "blocks": 129,
+          "years": {
+            "2017": 7,
+            "2018": 728,
+            "2019": 142
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 43,
+          "years": {
+            "2017": 6,
+            "2018": 269,
+            "2019": 17
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 42,
+          "years": {
+            "2018": 235,
+            "2019": 57
+          }
+        }
+      },
+      "spatial_01_2": {
+        "fit": {
+          "rows": 877,
+          "blocks": 128,
+          "years": {
+            "2017": 7,
+            "2018": 694,
+            "2019": 176
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 43,
+          "years": {
+            "2018": 269,
+            "2019": 23
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 43,
+          "years": {
+            "2017": 6,
+            "2018": 269,
+            "2019": 17
+          }
+        }
+      },
+      "spatial_01_3": {
+        "fit": {
+          "rows": 877,
+          "blocks": 128,
+          "years": {
+            "2017": 6,
+            "2018": 751,
+            "2019": 120
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 43,
+          "years": {
+            "2017": 7,
+            "2018": 212,
+            "2019": 73
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 43,
+          "years": {
+            "2018": 269,
+            "2019": 23
+          }
+        }
+      },
+      "spatial_01_4": {
+        "fit": {
+          "rows": 876,
+          "blocks": 128,
+          "years": {
+            "2017": 6,
+            "2018": 773,
+            "2019": 97
+          }
+        },
+        "calibration": {
+          "rows": 293,
+          "blocks": 43,
+          "years": {
+            "2018": 247,
+            "2019": 46
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 43,
+          "years": {
+            "2017": 7,
+            "2018": 212,
+            "2019": 73
+          }
+        }
+      },
+      "spatial_02_0": {
+        "fit": {
+          "rows": 876,
+          "blocks": 81,
+          "years": {
+            "2017": 6,
+            "2018": 759,
+            "2019": 111
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2017": 7,
+            "2018": 267,
+            "2019": 18
+          }
+        },
+        "test": {
+          "rows": 293,
+          "blocks": 27,
+          "years": {
+            "2018": 206,
+            "2019": 87
+          }
+        }
+      },
+      "spatial_02_1": {
+        "fit": {
+          "rows": 877,
+          "blocks": 81,
+          "years": {
+            "2017": 6,
+            "2018": 716,
+            "2019": 155
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2018": 249,
+            "2019": 43
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2017": 7,
+            "2018": 267,
+            "2019": 18
+          }
+        }
+      },
+      "spatial_02_2": {
+        "fit": {
+          "rows": 877,
+          "blocks": 81,
+          "years": {
+            "2017": 7,
+            "2018": 728,
+            "2019": 142
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2017": 6,
+            "2018": 255,
+            "2019": 31
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2018": 249,
+            "2019": 43
+          }
+        }
+      },
+      "spatial_02_3": {
+        "fit": {
+          "rows": 877,
+          "blocks": 81,
+          "years": {
+            "2017": 7,
+            "2018": 722,
+            "2019": 148
+          }
+        },
+        "calibration": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2018": 255,
+            "2019": 37
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2017": 6,
+            "2018": 255,
+            "2019": 31
+          }
+        }
+      },
+      "spatial_02_4": {
+        "fit": {
+          "rows": 876,
+          "blocks": 81,
+          "years": {
+            "2017": 13,
+            "2018": 771,
+            "2019": 92
+          }
+        },
+        "calibration": {
+          "rows": 293,
+          "blocks": 27,
+          "years": {
+            "2018": 206,
+            "2019": 87
+          }
+        },
+        "test": {
+          "rows": 292,
+          "blocks": 27,
+          "years": {
+            "2018": 255,
+            "2019": 37
+          }
+        }
+      }
+    },
+    "chronological": {
+      "fit": {
+        "rows": 998,
+        "blocks": 152,
+        "years": {
+          "2017": 13,
+          "2018": 985
+        }
+      },
+      "calibration": {
+        "rows": 247,
+        "blocks": 39,
+        "years": {
+          "2018": 247
+        }
+      },
+      "test": {
+        "rows": 216,
+        "blocks": 29,
+        "years": {
+          "2019": 216
+        }
+      }
+    },
+    "temporal_test_strata": {
+      "earlier_covered_block": {
+        "rows": 62,
+        "blocks": 6
+      },
+      "new_block": {
+        "rows": 154,
+        "blocks": 23
+      }
+    },
+    "earliest_2019_cutoff": "2019-06-01",
+    "latest_earlier_harvest": "2019-02-28",
+    "temporal_test_block_exposure": {
+      "in_fit": 54,
+      "new_to_earlier_cohort": 154,
+      "calibration_only": 8
+    }
+  }
+}

@@ -170,3 +170,32 @@ passed. Generation reconciles the source hash, cohort and arithmetic before outp
 No models were trained or changed, no weather data were fetched, and no district
 lockboxes were read. Next action: declare a restricted retrospective feature/split
 protocol or obtain the missing timing/grades before attempting the fuller input set.
+
+## Restricted rice baseline protocol — 25 November 2026
+
+Frozen protocol ap-rice-day60-baseline-v1 in research/protocol, with a readable
+specification, machine-readable JSON and metadata-only assignments CSV. Added
+research/freeze_ap_day60_baseline.py and five protocol tests. Seven source concepts
+produce four numeric and four categorical inputs. Fixed comparisons are median,
+Ridge and random forest, plus Ridge/forest without documented N. No tuning.
+
+The 1,461 retained rows occupy 214 fine-grid blocks and 135 coarse-grid blocks.
+Five spatial folds use disjoint fit/calibration/test blocks and test each row
+once. Coarse-grid sensitivity is predeclared. Chronological fit/calibration/test
+counts are 998/247/216; latest earlier harvest 2019-02-28 precedes earliest future
+cutoff 2019-06-01. Future test includes 154 new-block rows and 62 earlier-covered
+rows. Geographic/time confounding and prior source exploration are documented.
+
+Verification: `.venv/Scripts/python.exe -X utf8 -m unittest discover -s research/tests -p test_ap_day60_protocol.py -v`
+passed all five tests: outcome/order independence, grouped isolation/exhaustive
+test coverage, earlier-label availability, Decimal boundaries and immutable writes.
+Repeated `research/freeze_ap_day60_baseline.py --freeze` produced identical files.
+Additional real-cohort assertions verified isolation, temporal counts, no yield
+columns in assignments and matching code/assignment hashes. Canonical assignment
+SHA256: 1ea9efc4135851d26a93f9ba31f0c18b289b068f118628eaed1ac84db6836511.
+
+MAE is primary; RMSE, R2, bias, empirical 90% interval coverage/width and paired
+block-bootstrap comparisons are specified. No models were fitted or scored,
+app models were not changed and the separate district lockbox was not opened.
+Next step is implementation of the frozen comparisons when requested; prospective
+capture/target verification and fresh harvest outcomes remain release prerequisites.

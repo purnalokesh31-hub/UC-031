@@ -29,3 +29,10 @@ Reconstruct documented AP fertilizer contributions through day 60, reconcile
 full-season source components, flag missing timing/grades and chronology errors,
 and publish availability tables and a training-readiness assessment. Source data,
 model releases and district lockboxes remain unchanged. Do not fit models.
+
+## Restricted baseline protocol (authorized)
+
+Choose the restricted AP day-60 features, fixed baseline recipes, calibration and
+spatial/chronological evaluation rules. Freeze outcome-free row assignments and
+input/code hashes, verify isolation and determinism, and document limitations.
+Do not fit or score models or alter the older district pilot protocol.

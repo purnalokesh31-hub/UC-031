@@ -27,10 +27,17 @@ two chronology exclusions. Source-accounted P60: 862; K60: 108 (all zero); joint
 96. All five N components, total and rate reconcile; four cutoff/missingness
 tests pass. Missing fourth-urea amounts remain explicitly unknown for all rows.
 
-Next work: agree a restricted retrospective feature definition and grouped/
-chronological development protocol. Resolve fourth-dose semantics and chronology;
-full P/K needs missing dates and grades. Date-bounded weather, verified target
-basis, capture timestamps and a fresh independent cohort remain outstanding for
-the fuller prospective forecast. Current records have already been explored.
+Restricted baseline v1 is now frozen in research/protocol/AP_RICE_DAY60_BASELINE_V1.md
+and protocol/ap_rice_day60_baseline_v1. It retains 1,461 rows with seven source
+concepts; fixed median, Ridge and random-forest recipes, plus no-N comparisons.
+Spatial evaluation uses five grouped folds at 0.1 degrees, with a predeclared
+0.2-degree sensitivity. Chronological roles: 998 fit, 247 calibration, 216 test.
+Of the 2019 test rows, 154 are in blocks absent from the earlier cohort.
+Five protocol tests, full-cohort isolation checks and frozen hashes passed.
+No baseline was fitted or scored. Next work, when requested: implement and run
+the frozen comparisons without tuning or changing assignments after scoring.
+Fourth-dose semantics, full P/K dates/grades, date-bounded weather, verified target
+basis, capture timestamps and a fresh independent cohort remain outstanding.
+Current source records have already been explored; results are development evidence.
 
 Preserve pre-existing deployment edits and course-registration-management.

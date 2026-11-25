@@ -142,3 +142,7 @@ Four cutoff/missingness tests passed. The reconstruction also checks the source
 hash, cohort count, per-family totals and all-row arithmetic identities before
 writing outputs. Source definitions are in the [local codebook](data/external/cimmyt_rice_2026/Variable_Details_v2.xlsx)
 and [source provenance](data/external/cimmyt_rice_2026/README.md).
+
+Follow-up: the [restricted baseline v1 protocol](protocol/AP_RICE_DAY60_BASELINE_V1.md)
+now freezes the features, fixed model recipes and exact spatial/chronological
+roles before training. It retains 1,461 records and declares the source limitations.
