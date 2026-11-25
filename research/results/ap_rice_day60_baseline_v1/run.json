@@ -1,0 +1,53 @@
+{
+  "protocol_id": "ap-rice-day60-baseline-v1",
+  "stage": "retrospective_development",
+  "independent_final_test": false,
+  "trained": true,
+  "promoted": false,
+  "models_exported": false,
+  "run_utc": "2026-11-25T06:14:19.853909+00:00",
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "sklearn": "1.5.0"
+  },
+  "runner_sha256_canonical_lf": "87b491dc59112e89c3bae8dad9f984de358edaf60baf54e4ba63737522e278c9",
+  "protocol_sha256_canonical_lf": "3346fb80c1cc5543b497ea72ec9160f1d60cbf61d816c0db7df5b5362a3da92f",
+  "frozen_inputs": {
+    "source_md5": "c7223de8068f16284f3768408f1730a0",
+    "audit_csv_sha256_canonical_lf": "86b1bae3b6c2b6e14b88496889e5f7f2b003d901a17ebf23607ed7f9f212e37b",
+    "reconstruction_code_sha256_canonical_lf": "556c39e75c0cf8443f6f48b0df281245ca6de9e6ab4ca98826ce2fb7368efd54",
+    "freeze_code_sha256_canonical_lf": "c6942f67a1ddbe7afcfe53dd7b409026ceaa3990f574e0132ef9c919cbe39541",
+    "assignment_csv_sha256_canonical_lf": "1ea9efc4135851d26a93f9ba31f0c18b289b068f118628eaed1ac84db6836511"
+  },
+  "fit_count": 44,
+  "constant_reference_count": 11,
+  "matrix_columns": [
+    "n60_documented_mineral_kg_ha",
+    "SoilGrids_phh2o",
+    "transplant_doy_sin",
+    "transplant_doy_cos",
+    "VARTYPE",
+    "SOILTEX",
+    "DCLASS",
+    "IRRIAVA"
+  ],
+  "matrix_missing_numeric": 0,
+  "artifacts_sha256_canonical_lf": {
+    "comparisons.csv": "808e373a598d73ef6e802caf00afefc44d937593a03767d5dcb1288e4ad2470c",
+    "diagnostics.json": "bc1a61e655090d68999a8b6b2dd56f6e53330db9c25b8ce5a0869b0d785114c1",
+    "fold_metrics.csv": "d8079876e77653bd25df89eff442fa7d733158357fa43e4b2e1974be7ccab1cc",
+    "metrics.csv": "1231f9ea8ff05bc672084f6ec6a84767a0ec09b2677217a9e5b4c5a16a7a5c91",
+    "predictions.csv": "f115ab003ca1c80f647e736f7374a470a0643e71c8bd27c438db2f2ab7cab7c1",
+    "subgroups.csv": "7f5d0813d7d9644b2ad219a99ddcfcb5c347a1550dd61ef02c30d6c97065a3f1"
+  },
+  "limitations": [
+    "previously explored and outcome-filtered cohort",
+    "no capture timestamps",
+    "unknown fourth urea amount and organic N",
+    "unverified yield grain/moisture basis",
+    "approximate coordinates, no farm IDs or spatial buffer",
+    "time and geography shift confounded"
+  ]
+}

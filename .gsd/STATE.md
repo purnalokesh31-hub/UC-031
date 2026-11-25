@@ -34,8 +34,17 @@ Spatial evaluation uses five grouped folds at 0.1 degrees, with a predeclared
 0.2-degree sensitivity. Chronological roles: 998 fit, 247 calibration, 216 test.
 Of the 2019 test rows, 154 are in blocks absent from the earlier cohort.
 Five protocol tests, full-cohort isolation checks and frozen hashes passed.
-No baseline was fitted or scored. Next work, when requested: implement and run
-the frozen comparisons without tuning or changing assignments after scoring.
+Frozen comparisons have now run, with no tuning: 44 estimator fits and 11 median
+references. See research/results/AP_RICE_DAY60_BASELINE_V1_RESULTS.md. Forest
+spatial MAE 9.04 q/ha versus median 12.37; coarse-grid forest MAE 9.06. Later-year
+forest MAE 14.98 versus median 13.38; no-N forest 13.49. Future forest interval
+coverage only 81.0%, 74.7% on new blocks; mean future bias -7.86 q/ha.
+Ten tests passed. Independent verification checked 15,690 prediction/role/label
+matches, 55 diagnostics, 15 aggregate metric rows and artifact hashes. A second
+full run reproduced all six result artifacts identically. App model unchanged.
+Next work: define dated day-60 input collection and a fresh measured-harvest
+validation cohort before developing a new protocol or app integration. Do not
+promote the current benchmark: future MAE/coverage do not establish reliability.
 Fourth-dose semantics, full P/K dates/grades, date-bounded weather, verified target
 basis, capture timestamps and a fresh independent cohort remain outstanding.
 Current source records have already been explored; results are development evidence.

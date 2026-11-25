@@ -1,0 +1,2992 @@
+[
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_0",
+    "method": "median",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 26.687339999999995,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_0",
+    "method": "ridge",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 20.81428561366569,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_0",
+    "method": "random_forest",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 16.79360742568859,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_0",
+    "method": "ridge_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 20.828149741929423,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_0",
+    "method": "random_forest_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 20.09275704288688,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_1",
+    "method": "median",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 28.417074999999997,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_1",
+    "method": "ridge",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 18.414584112636497,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_1",
+    "method": "random_forest",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 17.30248393666075,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_1",
+    "method": "ridge_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 18.384170025269896,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_1",
+    "method": "random_forest_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 19.652560143718375,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_2",
+    "method": "median",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 26.7697083333333,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_2",
+    "method": "ridge",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 22.940263962918863,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_2",
+    "method": "random_forest",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 20.439141460922592,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_2",
+    "method": "ridge_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 22.975941944868637,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_2",
+    "method": "random_forest_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 23.682661780741263,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_3",
+    "method": "median",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 31.62943999999999,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_3",
+    "method": "ridge",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 26.35207904985154,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_3",
+    "method": "random_forest",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 22.750425305267527,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_3",
+    "method": "ridge_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 27.062168254646146,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_3",
+    "method": "random_forest_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 24.44407014035724,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_4",
+    "method": "median",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 30.764572499999993,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_4",
+    "method": "ridge",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 23.245305555453463,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_4",
+    "method": "random_forest",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 24.91424979027437,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_4",
+    "method": "ridge_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 22.75835679783173,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_01",
+    "split": "spatial_01_4",
+    "method": "random_forest_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 22.691852728523216,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 2,
+        "unknown": 2,
+        "unknown_values": [
+          "__missing__"
+        ]
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_0",
+    "method": "median",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 30.888124999999988,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_0",
+    "method": "ridge",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 23.33801252824147,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_0",
+    "method": "random_forest",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 17.056087807494258,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_0",
+    "method": "ridge_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 22.785386840654944,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_0",
+    "method": "random_forest_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 292,
+    "test_rows": 293,
+    "calibration_rank": 264,
+    "radius_q_ha": 20.157704984805413,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_1",
+    "method": "median",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 31.29996666666669,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_1",
+    "method": "ridge",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 22.548614599213025,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_1",
+    "method": "random_forest",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 21.081821985575786,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_1",
+    "method": "ridge_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 21.715493458510487,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_1",
+    "method": "random_forest_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 22.90308430555723,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_2",
+    "method": "median",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 29.6526,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_2",
+    "method": "ridge",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 26.601424603091182,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_2",
+    "method": "random_forest",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 20.26399948728215,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_2",
+    "method": "ridge_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 26.63521893878113,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_2",
+    "method": "random_forest_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 21.719777504436635,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_3",
+    "method": "median",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 30.878240799999986,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_3",
+    "method": "ridge",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 21.12873701198704,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_3",
+    "method": "random_forest",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 17.073722451478872,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_3",
+    "method": "ridge_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 21.061910947621683,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_3",
+    "method": "random_forest_without_n",
+    "fit_rows": 877,
+    "calibration_rows": 292,
+    "test_rows": 292,
+    "calibration_rank": 264,
+    "radius_q_ha": 19.449064187453345,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_4",
+    "method": "median",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 30.888124999999988,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_4",
+    "method": "ridge",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 23.553182612271783,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_4",
+    "method": "random_forest",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 20.19767832538878,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_4",
+    "method": "ridge_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 23.370227243316897,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "spatial_02",
+    "split": "spatial_02_4",
+    "method": "random_forest_without_n",
+    "fit_rows": 876,
+    "calibration_rows": 293,
+    "test_rows": 292,
+    "calibration_rank": 265,
+    "radius_q_ha": 21.557551707870942,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 1,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "chronological",
+    "split": "chronological",
+    "method": "median",
+    "fit_rows": 998,
+    "calibration_rows": 247,
+    "test_rows": 216,
+    "calibration_rank": 224,
+    "radius_q_ha": 29.6526,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "chronological",
+    "split": "chronological",
+    "method": "ridge",
+    "fit_rows": 998,
+    "calibration_rows": 247,
+    "test_rows": 216,
+    "calibration_rank": 224,
+    "radius_q_ha": 20.65786921306612,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "chronological",
+    "split": "chronological",
+    "method": "random_forest",
+    "fit_rows": 998,
+    "calibration_rows": 247,
+    "test_rows": 216,
+    "calibration_rank": 224,
+    "radius_q_ha": 22.035996010876666,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "chronological",
+    "split": "chronological",
+    "method": "ridge_without_n",
+    "fit_rows": 998,
+    "calibration_rows": 247,
+    "test_rows": 216,
+    "calibration_rank": 224,
+    "radius_q_ha": 20.60449910050332,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  },
+  {
+    "evaluation": "chronological",
+    "split": "chronological",
+    "method": "random_forest_without_n",
+    "fit_rows": 998,
+    "calibration_rows": 247,
+    "test_rows": 216,
+    "calibration_rank": 224,
+    "radius_q_ha": 21.027263235530953,
+    "test_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    },
+    "calibration_categories": {
+      "VARTYPE": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "SOILTEX": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "DCLASS": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      },
+      "IRRIAVA": {
+        "missing": 0,
+        "unknown": 0,
+        "unknown_values": []
+      }
+    }
+  }
+]

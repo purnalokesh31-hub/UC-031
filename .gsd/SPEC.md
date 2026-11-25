@@ -36,3 +36,10 @@ Choose the restricted AP day-60 features, fixed baseline recipes, calibration an
 spatial/chronological evaluation rules. Freeze outcome-free row assignments and
 input/code hashes, verify isolation and determinism, and document limitations.
 Do not fit or score models or alter the older district pilot protocol.
+### Frozen baseline execution (authorized)
+
+Implement and run the frozen v1 recipes and assignments without tuning. Verify
+source/protocol identities, fit-only preprocessing, metrics and interval rules.
+Save test predictions, calibration sizes, subgroup results, paired block-bootstrap
+comparisons, environment and run provenance. Explain limitations and app readiness.
+Do not promote a model, change app inference or read the separate district lockbox.

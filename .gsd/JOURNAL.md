@@ -199,3 +199,43 @@ block-bootstrap comparisons are specified. No models were fitted or scored,
 app models were not changed and the separate district lockbox was not opened.
 Next step is implementation of the frozen comparisons when requested; prospective
 capture/target verification and fresh harvest outcomes remain release prerequisites.
+
+## Frozen rice baseline execution — 25 November 2026
+
+Implemented research/run_ap_day60_baseline.py and an independent verifier,
+research/verify_ap_day60_results.py. Output is in
+research/results/ap_rice_day60_baseline_v1, with a second complete reproduction
+in ap_rice_day60_baseline_v1_reproduction. Interpretation and prioritized app
+gaps are in research/results/AP_RICE_DAY60_BASELINE_V1_RESULTS.md.
+
+Executed fixed median/Ridge/forest and predeclared no-N ablations on ten spatial
+folds plus the chronological split: 44 estimator fits, 11 references. No tuning,
+exported estimator or release promotion. Saved 15,690 held-out predictions,
+aggregate/per-fold metrics, subgroup results, diagnostics, 1,000-replicate paired
+block-bootstrap comparisons, package versions and canonical artifact/code hashes.
+
+An initial identity check stopped before fitting because Python integer year keys
+are strings after JSON serialization. Fixed the runner to normalize that comparison
+and added a full frozen-identity/matrix regression test. Frozen protocol unchanged.
+
+Validation: `.venv/Scripts/python.exe -X utf8 -m unittest discover -s research/tests -p test_ap_day60*.py -v`
+returned `Ran 10 tests ... OK`. Coverage includes original protocol invariants,
+finite-sample interval order, hand-calculated metrics, paired bootstrap, fit-only
+imputation/encoding and exact feature/ablation contracts.
+`research/verify_ap_day60_results.py --reproduction research/results/ap_rice_day60_baseline_v1_reproduction`
+returned PASS for frozen identities, all 15,690 prediction/role/source-label
+matches, 55 split/method diagnostics, 15 independently recomputed metric rows and
+artifact hashes. All six result artifacts matched the second full run exactly.
+
+Primary spatial forest MAE 9.038930 versus median 12.372522 q/ha; coarse forest
+9.057812 versus 12.381194. Later forest MAE 14.978204 versus median 13.378317;
+no-N forest 13.486651. Future forest bias -7.864690 q/ha, interval coverage
+0.810185 and mean width 44.071992 q/ha. New-block forest MAE 16.324253 and coverage
+0.746753. Temporal paired forest-minus-median MAE CI [-1.828174,4.569413] does
+not establish future superiority. App use is not supported by these results.
+
+Priority next steps: collect a correctly defined day-60 input record and fresh
+measured harvest outcomes, resolve input/target uncertainty, then freeze a new
+development/evaluation plan. Existing app eight-feature synthetic release schema
+does not match this model. No app inference, reserved district outcomes, source
+files or pre-existing deployment edits were changed.
