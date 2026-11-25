@@ -1,0 +1,14 @@
+# CropGuard stability pass
+
+Status: FINALIZED
+
+Scope authorized by the user: scan current code and implement step 1 stability fixes.
+
+- Preserve unrelated deployment edits and the course-registration-management directory.
+- Keep disease feedback as a validated, idempotent review queue; disable automatic model mutation.
+- Return controlled errors for missing scans, missing model artifacts, and unavailable advisory configuration.
+- Constrain production static-file serving to the frontend distribution directory and retain API 404 responses.
+- Correct README API examples and document the actual model scope and active release.
+- Verify with backend regression tests, actual inference smoke checks, and a frontend production build.
+
+No new trained models, external deployment, or changes to scientific claims of field accuracy.

@@ -3,8 +3,13 @@ main.py — FastAPI Backend for CropGuard AI (UC-031)
 
 Endpoints:
   POST /predict/both          — Run both models, return comparison
-  POST /predict/quantum       — QSVR prediction only
-  POST /predict/classical     — Classical SVR prediction only
+  POST /predict/quantum       — Simulated quantum kernel prediction
+  POST /predict/classical     — Selected classical pipeline prediction
+  POST /predict/selected      — CV-selected model prediction
+  POST /yield/predict         — Programmatic prediction with readable aliases
+  POST /workspace/weather     — Historical weather context
+  GET  /research/evidence     — Saved development reports
+  POST /quantum/walkthrough   — Exact model trace
   GET  /metrics               — Trained model metrics
   POST /recommendations       — CropGuard interventions if yield is critical
   GET  /health                — Health check
@@ -17,11 +22,11 @@ Endpoints:
   GET  /disease/retrain-status — Active learning queue status
   GET  /disease/engine-status  — Local model status & setup instructions
 
-Run: uvicorn main:app --reload --port 8000
+Run from root: python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
 """
 
 from __future__ import annotations
-import os, json, time, sys
+import os, json, time, sys, logging
 
 # ── Force UTF-8 on Windows (fixes 'charmap' codec errors with Unicode chars) ─ #
 os.environ.setdefault("PYTHONUTF8", "1")
@@ -39,7 +44,7 @@ import numpy as np
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, AliasChoices
 
 # ── Path resolution ───────────────────────────────────────────────────── #
 BASE_DIR = Path(__file__).parent
@@ -50,7 +55,8 @@ app = FastAPI(
     title="CropGuard AI — Quantum Yield Predictor",
     description=(
         "Hybrid Quantum-Classical crop yield prediction API. "
-        "Uses a 4-qubit ZZFeatureMap Quantum SVR vs Classical RBF SVR. "
+        "Uses fitted classical pipelines and a 4-qubit simulated quantum kernel. "
+        "Yield models use synthetic data; field accuracy is unestablished. "
         "Built for UC-031: AP Agriculture Dept / RBKs / Agri-fintech."
     ),
     version="1.0.0",
@@ -70,6 +76,7 @@ app.add_middleware(
 async def api_prefix_middleware(request: Request, call_next):
     # Rewrite /api/* to /* so frontend works both in dev proxy and production
     if request.scope.get("path", "").startswith("/api/"):
+        request.scope["cropguard_api_request"] = True
         request.scope["path"] = request.scope["path"][4:]
     return await call_next(request)
 
@@ -206,7 +213,10 @@ def _recommendations(req, prediction):
     pred = selected["yield_qph"]
     ratio = pred / baseline if baseline else 0.0
     thresholds = solutions.get("yield_thresholds", {})
-    severity = ("unassessed" if prediction["out_of_distribution"] else
+    config_available = (np.isfinite(baseline) and baseline > 0 and
+                        all(isinstance(thresholds.get(k), (int, float)) and
+                            np.isfinite(thresholds[k]) for k in ("critical", "warning")))
+    severity = ("unassessed" if prediction["out_of_distribution"] or not config_available else
                 "critical" if ratio < thresholds["critical"] else
                 "warning" if ratio < thresholds["warning"] else "normal")
     # A yield regressor does not establish nutrient deficiency or pest presence.
@@ -226,40 +236,19 @@ def predict_both(req: PredictRequest):
     return result
 
 
-class QuickPredictRequest(BaseModel):
-    model_config = ConfigDict(extra="allow", allow_inf_nan=False)
-    crop_type: str
-    nitrogen: Optional[float] = None
-    phosphorus: Optional[float] = None
-    potassium: Optional[float] = None
-    ph: Optional[float] = None
-    soil_moisture: Optional[float] = None
-    temperature: Optional[float] = None
-    humidity: Optional[float] = None
-    rainfall: Optional[float] = None
-    N: Optional[float] = None
-    P: Optional[float] = None
-    K: Optional[float] = None
-    pH: Optional[float] = None
-    moisture: Optional[float] = None
+class QuickPredictRequest(PredictRequest):
+    """Same strict contract as prediction routes, with readable input aliases."""
+    N: float = Field(ge=0, le=300, validation_alias=AliasChoices("N", "nitrogen"))
+    P: float = Field(ge=0, le=150, validation_alias=AliasChoices("P", "phosphorus"))
+    K: float = Field(ge=0, le=200, validation_alias=AliasChoices("K", "potassium"))
+    pH: float = Field(ge=3, le=10, validation_alias=AliasChoices("pH", "ph"))
+    moisture: float = Field(ge=0, le=100, validation_alias=AliasChoices("moisture", "soil_moisture"))
 
 
 @app.post("/yield/predict")
 def yield_predict(req: QuickPredictRequest):
-    """Standardized programmatic endpoint matching README specifications."""
-    data = req.model_dump()
-    mapped = {
-        "crop_type": req.crop_type,
-        "N": float(data.get("nitrogen") if data.get("nitrogen") is not None else data.get("N", 0)),
-        "P": float(data.get("phosphorus") if data.get("phosphorus") is not None else data.get("P", 0)),
-        "K": float(data.get("potassium") if data.get("potassium") is not None else data.get("K", 0)),
-        "pH": float(data.get("ph") if data.get("ph") is not None else data.get("pH", 7.0)),
-        "moisture": float(data.get("soil_moisture") if data.get("soil_moisture") is not None else data.get("moisture", 50)),
-        "temperature": float(data.get("temperature", 25.0)),
-        "humidity": float(data.get("humidity", 70.0)),
-        "rainfall": float(data.get("rainfall", 100.0)),
-    }
-    validated_req = PredictRequest(**mapped)
+    """Programmatic endpoint with the same validation as /predict/selected."""
+    validated_req = req
     res = yield_service.predict(validated_req.crop_type, validated_req.model_dump(), ("selected",))
     rec = res["recommended"]
     return {
@@ -306,7 +295,7 @@ async def disease_scan(file: UploadFile = File(...)):
     Upload a leaf image → AI disease detection.
     1. Read image bytes
     2. Check SHA256 duplicate cache
-    3. Run local TF model (or HF proxy fallback)
+    3. Run the loaded local disease model
     4. Enrich with Telugu name + remedy from solutions.json
     5. Store in SQLite
     6. Return full result with top-3 alternatives
@@ -344,6 +333,9 @@ async def disease_scan(file: UploadFile = File(...)):
         result = await run_in_threadpool(disease_engine.predict, image_bytes)
     except InvalidImageError as exc:
         raise HTTPException(400, str(exc)) from exc
+    except Exception as exc:
+        logging.getLogger(__name__).exception("Disease inference failed")
+        raise HTTPException(503, "Disease analysis is temporarily unavailable. Please retry later.") from exc
 
     if not result.get("success"):
         # Low confidence or model error
@@ -397,24 +389,40 @@ async def disease_scan(file: UploadFile = File(...)):
 
 # ── POST /disease/feedback ─────────────────────────────────────────────── #
 class FeedbackRequest(BaseModel):
-    scan_id:         int
+    model_config = ConfigDict(extra="forbid")
+    scan_id:         int = Field(gt=0)
     feedback:        str   = "correct"   # "correct" | "wrong"
     corrected_class: Optional[str] = None
 
 @app.post("/disease/feedback")
 def disease_feedback(req: FeedbackRequest):
     """
-    Record user feedback on a scan result.
-    If 'wrong', adds image to active learning queue.
-    Triggers fine-tune if threshold (50) is reached.
+    Record validated feedback for review without changing the deployed model.
     """
     _disease_module_check()
     if req.feedback not in ("correct", "wrong"):
         raise HTTPException(400, "feedback must be 'correct' or 'wrong'")
 
-    _disease_db.save_feedback(req.scan_id, req.feedback, req.corrected_class)
+    corrected_class = None
+    if req.feedback == "wrong":
+        from disease_engine.inference import class_names_for_count, ENGLISH_NAMES
+        if disease_engine.class_count is None:
+            raise HTTPException(503, "Load a disease model before submitting a correction.")
+        labels = class_names_for_count(disease_engine.class_count)
+        names = {label.casefold(): label for label in labels}
+        names.update({ENGLISH_NAMES[label].casefold(): label for label in labels if label in ENGLISH_NAMES})
+        corrected_class = names.get((req.corrected_class or "").strip().casefold())
+        if corrected_class is None:
+            raise HTTPException(400, "Enter a disease class or full English name supported by the active model.")
+    elif req.corrected_class is not None:
+        raise HTTPException(400, "A correction can only accompany 'wrong' feedback.")
 
-    # Check if fine-tuning should be triggered
+    try:
+        _disease_db.save_feedback(req.scan_id, req.feedback, corrected_class)
+    except LookupError as exc:
+        raise HTTPException(404, "Scan not found.") from exc
+
+    # Report queue status; serving requests cannot replace model weights.
     msg = active_learner.maybe_trigger_finetune(_disease_db)
 
     return {
@@ -501,11 +509,18 @@ if FRONTEND_DIST.exists():
         app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
 
     @app.get("/{full_path:path}", include_in_schema=False)
-    async def serve_spa(full_path: str):
-        target_file = FRONTEND_DIST / full_path
+    async def serve_spa(full_path: str, request: Request):
+        if request.scope.get("cropguard_api_request") or full_path.split("/", 1)[0] in {
+            "api", "predict", "yield", "disease", "workspace", "research", "quantum"
+        }:
+            raise HTTPException(404, "API endpoint not found.")
+        root = FRONTEND_DIST.resolve()
+        target_file = (root / full_path).resolve()
+        if not target_file.is_relative_to(root):
+            raise HTTPException(404, "File not found.")
         if full_path and target_file.is_file():
             return FileResponse(str(target_file))
         index_file = FRONTEND_DIST / "index.html"
         if index_file.is_file():
             return FileResponse(str(index_file))
-        return JSONResponse({"status": "error", "message": "Frontend build not found"}, status_code=404)
+        raise HTTPException(503, "Frontend build unavailable.")

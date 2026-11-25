@@ -180,10 +180,14 @@ class DiseaseDB:
         feedback: 'correct' | 'wrong'
         """
         with _get_conn() as conn:
-            conn.execute(
+            updated = conn.execute(
                 "UPDATE scan_logs SET user_feedback=?, corrected_class=? WHERE id=?",
                 (feedback, corrected_class, scan_id)
             )
+            if updated.rowcount == 0:
+                raise LookupError("Scan not found")
+            # Replace pending feedback atomically, including retractions.
+            conn.execute("DELETE FROM active_learning_queue WHERE scan_id=? AND status='pending'", (scan_id,))
             # Queue for active learning if wrong
             if feedback == "wrong" and corrected_class:
                 row = conn.execute(
@@ -224,7 +228,7 @@ class DiseaseDB:
                 "SELECT COUNT(*) FROM scan_logs WHERE confidence_tier = 'uncertain'"
             ).fetchone()[0]
             corrections = conn.execute(
-                "SELECT COUNT(*) FROM active_learning_queue"
+                "SELECT COUNT(DISTINCT scan_id) FROM active_learning_queue"
             ).fetchone()[0]
             healthy = conn.execute(
                 "SELECT COUNT(*) FROM scan_logs WHERE is_healthy = 1"
@@ -247,6 +251,7 @@ class DiseaseDB:
                 GROUP BY day ORDER BY day
             """).fetchall()
 
+        pending = self.pending_correction_count()
         return {
             "total_scans":        total,
             "avg_confidence":     round(avg_conf, 1),
@@ -255,9 +260,15 @@ class DiseaseDB:
             "healthy_count":      healthy,
             "most_common_disease": dict(top_disease) if top_disease else None,
             "weekly_trend":       [dict(r) for r in trend],
-            "queue_size":         corrections,
-            "fine_tune_ready":    corrections >= 50,
+            "queue_size":         pending,
+            "fine_tune_ready":    False,
+            "review_ready":       pending >= 50,
+            "automatic_training_enabled": False,
         }
+
+    def pending_correction_count(self) -> int:
+        with _get_conn() as conn:
+            return conn.execute("SELECT COUNT(DISTINCT scan_id) FROM active_learning_queue WHERE status='pending'").fetchone()[0]
 
     def get_active_learning_queue(self, limit: int = 100) -> List[Dict]:
         """Return pending corrections for fine-tuning."""

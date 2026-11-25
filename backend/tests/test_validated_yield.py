@@ -137,6 +137,109 @@ class YieldTests(unittest.TestCase):
         self.assertGreater(first, 0)
         self.assertEqual(first, main._disease_db.save_scan(**payload))
 
+    def test_quick_endpoint_requires_complete_valid_inputs(self):
+        payload = self.sample()
+        response = self.client.post('/yield/predict', json=payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()['predicted_yield'],
+                         self.client.post('/predict/selected', json=payload).json()['recommended']['yield_qph'])
+        aliases = dict(zip(['nitrogen', 'phosphorus', 'potassium', 'ph', 'soil_moisture'],
+                           [payload.pop(k) for k in ['N', 'P', 'K', 'pH', 'moisture']]))
+        self.assertEqual(self.client.post('/yield/predict', json={**payload, **aliases}).status_code, 200)
+        for body in [{'crop_type': 'Rice'}, {**self.sample(), 'N': None},
+                     {**self.sample(), 'N': -1}, {**self.sample(), 'crop_type': 'unknown'},
+                     {**self.sample(), 'predicted_yield': 100}]:
+            with self.subTest(body=body):
+                self.assertEqual(self.client.post('/yield/predict', json=body).status_code, 422)
+
+    def test_missing_advisory_data_keeps_prediction_available(self):
+        with patch.object(main, 'get_solutions', return_value={}):
+            response = self.client.post('/predict/both', json=self.sample())
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()['recommendations']['severity'], 'unassessed')
+
+    def test_corrupt_artifacts_return_service_unavailable(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'active_release.json').write_text('[]')
+            with patch.object(yield_service, 'ROOT', root):
+                self.assertEqual(self.client.get('/metrics').status_code, 503)
+        with patch.object(yield_service, '_load', side_effect=EOFError('truncated')):
+            self.assertEqual(self.client.post('/predict/both', json=self.sample()).status_code, 503)
+
+    def test_feedback_validation_retries_and_retractions(self):
+        scan_id = main._disease_db.save_scan(image_path='test', image_hash='feedback-test',
+            predicted_class='Tomato___healthy', telugu_name='', english_name='Healthy Tomato',
+            confidence=99, top_3=[], crop_type='Tomato', is_healthy=True,
+            confidence_tier='high', used_local=True)
+        body = {'scan_id': scan_id, 'feedback': 'wrong', 'corrected_class': 'Healthy Tomato'}
+        before = main._disease_db.pending_correction_count()
+        for _ in range(2):
+            response = self.client.post('/disease/feedback', json=body)
+            self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(main._disease_db.pending_correction_count(), before + 1)
+        item = next(q for q in main._disease_db.get_active_learning_queue() if q['scan_id'] == scan_id)
+        self.assertEqual(item['corrected_class'], 'Tomato___healthy')
+        for label in [None, '..\\outside', 'Rice___Leaf_Blast', 'unrecognized disease']:
+            self.assertEqual(self.client.post('/disease/feedback', json={**body, 'corrected_class': label}).status_code, 400)
+        self.assertEqual(self.client.post('/disease/feedback', json={'scan_id': 999999, 'feedback': 'correct'}).status_code, 404)
+        self.assertEqual(self.client.post('/disease/feedback', json={'scan_id': 0}).status_code, 422)
+        self.assertEqual(self.client.post('/disease/feedback', json={'scan_id': scan_id, 'feedback': 'correct'}).status_code, 200)
+        self.assertEqual(main._disease_db.pending_correction_count(), before)
+
+    def test_review_threshold_never_starts_training(self):
+        from disease_engine.active_learning import active_learner
+        from unittest.mock import Mock
+        database = Mock()
+        database.pending_correction_count.return_value = 150
+        status = active_learner.get_status(database)
+        self.assertEqual(status['pending_corrections'], 150)
+        self.assertTrue(status['review_ready'])
+        self.assertFalse(status['fine_tune_ready'])
+        self.assertFalse(status['automatic_training_enabled'])
+        self.assertIn('disabled', active_learner.maybe_trigger_finetune(database))
+        database.mark_queue_processed.assert_not_called()
+
+    def test_inference_failure_has_controlled_response(self):
+        with self.assertLogs('main', level='ERROR'), \
+             patch.object(main._disease_db, 'check_duplicate', return_value=None), \
+             patch.object(main.disease_engine, 'predict', side_effect=RuntimeError('broken model')):
+            response = self.client.post('/disease/scan', files={'file': ('test.jpg', b'fake', 'image/jpeg')})
+        self.assertEqual(response.status_code, 503)
+        self.assertIn('temporarily unavailable', response.json()['detail'])
+
+    def test_production_static_paths_and_api_prefix(self):
+        self.assertEqual(self.client.get('/api/health').status_code, 200)
+        if not hasattr(main, 'serve_spa'):
+            self.skipTest('Frontend must be built to exercise production serving')
+        self.assertEqual(self.client.get('/').status_code, 200)
+        self.assertEqual(self.client.get('/workspace-sw.js').status_code, 200)
+        for path in ['/api/missing-endpoint', '/disease/missing-endpoint',
+                     '/%2e%2e/README.md', '/..%5cREADME.md']:
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 404, (path, response.text[:100]))
+
+    def test_workspace_routes_and_real_disease_runtime(self):
+        import io
+        from PIL import Image
+        # Synthetic image exercises the actual ONNX runtime, not diagnostic accuracy.
+        image = io.BytesIO()
+        Image.new('RGB', (224, 224), (50, 120, 50)).save(image, format='PNG')
+        response = self.client.post('/disease/scan', files={'file': ('runtime.png', image.getvalue(), 'image/png')})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn('success', response.json())
+        self.assertTrue(np.isfinite(response.json()['confidence']))
+        trace = self.client.post('/quantum/walkthrough', json=self.sample())
+        self.assertEqual(trace.status_code, 200, trace.text)
+        self.assertAlmostEqual(trace.json()['yield_qph'],
+            self.client.post('/predict/quantum', json=self.sample()).json()['yield_qph'], places=2)
+        research = self.client.get('/research/evidence')
+        self.assertEqual(research.status_code, 200, research.text)
+        self.assertEqual(len(research.json()['runs']), 3)
+        self.assertTrue(all(r['status'] == 'available' for r in research.json()['runs']))
+        self.assertEqual(self.client.post('/workspace/weather', json={'latitude': 100, 'longitude': 80,
+            'start': '2020-01-01', 'end': '2020-01-02'}).status_code, 422)
+
 
 if __name__ == '__main__':
     unittest.main()

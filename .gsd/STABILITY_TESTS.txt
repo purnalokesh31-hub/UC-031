@@ -1,0 +1,34 @@
+test_60_class_scores_receive_the_matching_crop_labels (test_disease_inference_compat.DiseaseInferenceCompatibilityTests.test_60_class_scores_receive_the_matching_crop_labels) ... ok
+test_existing_probability_output_is_preserved (test_disease_inference_compat.DiseaseInferenceCompatibilityTests.test_existing_probability_output_is_preserved) ... ok
+test_logits_become_normalized_probabilities (test_disease_inference_compat.DiseaseInferenceCompatibilityTests.test_logits_become_normalized_probabilities) ... ok
+test_shipped_onnx_output_width_matches_active_engine (test_disease_inference_compat.DiseaseInferenceCompatibilityTests.test_shipped_onnx_output_width_matches_active_engine) ... ok
+test_supported_38_and_60_class_label_orders (test_disease_inference_compat.DiseaseInferenceCompatibilityTests.test_supported_38_and_60_class_label_orders) ... ok
+test_original_predictions_are_preserved_without_centering (test_quantum_kernel.QuantumKernelTests.test_original_predictions_are_preserved_without_centering) ... ok
+test_prediction_batch_does_not_change_centering_or_scaling (test_quantum_kernel.QuantumKernelTests.test_prediction_batch_does_not_change_centering_or_scaling) ... ok
+test_states_match_qiskit_for_both_encodings (test_quantum_kernel.QuantumKernelTests.test_states_match_qiskit_for_both_encodings) ... ok
+test_all_crops_inference_and_recommendations (test_validated_yield.YieldTests.test_all_crops_inference_and_recommendations) ... ok
+test_calibration_radius_is_independent_and_reproducible (test_validated_yield.YieldTests.test_calibration_radius_is_independent_and_reproducible) ... ok
+test_corrupt_artifacts_return_service_unavailable (test_validated_yield.YieldTests.test_corrupt_artifacts_return_service_unavailable) ... ok
+test_db_duplicate_ids (test_validated_yield.YieldTests.test_db_duplicate_ids) ... ok
+test_duplicate_scan_contract_and_upload_limits (test_validated_yield.YieldTests.test_duplicate_scan_contract_and_upload_limits) ... ok
+test_feedback_validation_retries_and_retractions (test_validated_yield.YieldTests.test_feedback_validation_retries_and_retractions) ... ok
+test_inference_failure_has_controlled_response (test_validated_yield.YieldTests.test_inference_failure_has_controlled_response) ... ok
+test_missing_advisory_data_keeps_prediction_available (test_validated_yield.YieldTests.test_missing_advisory_data_keeps_prediction_available) ... ok
+test_missing_models_error_not_fabrication (test_validated_yield.YieldTests.test_missing_models_error_not_fabrication) ... ok
+test_out_of_range_no_false_interval_or_alert (test_validated_yield.YieldTests.test_out_of_range_no_false_interval_or_alert) ... ok
+test_production_static_paths_and_api_prefix (test_validated_yield.YieldTests.test_production_static_paths_and_api_prefix) ... ok
+test_quantum_deterministic_all_features_and_psd (test_validated_yield.YieldTests.test_quantum_deterministic_all_features_and_psd) ... ok
+test_quick_endpoint_requires_complete_valid_inputs (test_validated_yield.YieldTests.test_quick_endpoint_requires_complete_valid_inputs) ... ok
+test_review_threshold_never_starts_training (test_validated_yield.YieldTests.test_review_threshold_never_starts_training) ... ok
+test_split_isolation_and_test_scores_reproducible (test_validated_yield.YieldTests.test_split_isolation_and_test_scores_reproducible) ... ok
+test_validation_and_no_client_injected_yield (test_validated_yield.YieldTests.test_validation_and_no_client_injected_yield) ... ok
+test_workspace_routes_and_real_disease_runtime (test_validated_yield.YieldTests.test_workspace_routes_and_real_disease_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.602s
+
+OK
+[DiseaseEngine] [OK] ONNX Runtime 1.20.1 available
+[DiseaseEngine] [OK] ONNX model loaded: plant_disease_model.onnx
+[DiseaseDB] Initialised: C:\Users\PURNA\AppData\Local\Temp\tmpnjz9xrcw\scans.db
+[CropGuard] [OK] Disease Detection module loaded

@@ -1,6 +1,7 @@
 """Serve immutable, validated releases using their own complete pipelines."""
 import json
 import time
+import pickle
 from functools import lru_cache
 from pathlib import Path
 from threading import RLock
@@ -19,7 +20,7 @@ def release_id():
         if not isinstance(name, str) or not name.isalnum():
             raise ValueError('Invalid release identifier')
         return name
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         raise HTTPException(503, 'No validated model release is available. Run training/train_validated.py.') from exc
 
 
@@ -37,7 +38,8 @@ def load(crop, release=None):
     with _lock:
         try:
             return _load(release or release_id(), crop)
-        except (OSError, ValueError, KeyError) as exc:
+        except (OSError, ValueError, KeyError, TypeError, EOFError,
+                pickle.UnpicklingError, ImportError, AttributeError, IndexError) as exc:
             raise HTTPException(503, 'The active crop model cannot be loaded.') from exc
 
 
@@ -45,6 +47,8 @@ def metrics():
     current = release_id()
     try:
         rows = json.loads((ROOT / 'releases' / current / 'metrics.json').read_text(encoding='utf-8'))
+        if not isinstance(rows, dict) or any(crop not in rows for crop in CROPS):
+            raise ValueError('Invalid release metrics')
     except (OSError, ValueError) as exc:
         raise HTTPException(503, 'Release metrics unavailable') from exc
     return {**rows, 'release_id': current, 'dataset_scope': 'synthetic',
