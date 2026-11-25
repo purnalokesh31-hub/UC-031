@@ -1,0 +1,399 @@
+{
+  "audit_date": "2026-11-25",
+  "operation": "source profiling and existing-result review only; no model fit",
+  "survey": {
+    "path": "research\\data\\external\\cimmyt_rice_2026\\NUE_survey_dataset_v2.csv",
+    "md5": "c7223de8068f16284f3768408f1730a0",
+    "codebook_md5": "64b6b4c91f04504bc9588a916e7a9f79",
+    "raw_rows": 45643,
+    "columns": 136,
+    "raw_regions": {
+      "AP": 1744,
+      "Bangladesh": 20329,
+      "Bihar": 9693,
+      "Nepal": 6097,
+      "Odisha": 1947,
+      "Punjab_Haryana": 5833
+    },
+    "raw_ap_years": {
+      "2016": 7,
+      "2017": 16,
+      "2018": 1479,
+      "2019": 242
+    },
+    "filter_stages": [
+      {
+        "stage": "monsoon_kharif",
+        "removed": 10146,
+        "remaining": 35497
+      },
+      {
+        "stage": "transplanted",
+        "removed": 1352,
+        "remaining": 34145
+      },
+      {
+        "stage": "yield_0_5_to_10_t_ha",
+        "removed": 733,
+        "remaining": 33412
+      },
+      {
+        "stage": "nitrogen_0_to_400_kg_ha",
+        "removed": 1460,
+        "remaining": 31952
+      },
+      {
+        "stage": "nursery_duration_0_to_100_days",
+        "removed": 251,
+        "remaining": 31701
+      },
+      {
+        "stage": "field_duration_60_to_300_days",
+        "removed": 194,
+        "remaining": 31507
+      },
+      {
+        "stage": "crop_duration_90_to_340_days",
+        "removed": 13,
+        "remaining": 31494
+      },
+      {
+        "stage": "P2O5_ha_finite_0_to_500",
+        "removed": 8,
+        "remaining": 31486
+      },
+      {
+        "stage": "K2O_ha_finite_0_to_500",
+        "removed": 10,
+        "remaining": 31476
+      },
+      {
+        "stage": "soil_ph_3_to_10",
+        "removed": 295,
+        "remaining": 31181
+      }
+    ],
+    "eligible_rows": 31181,
+    "eligible_regions": {
+      "AP": 1463,
+      "Bangladesh": 8407,
+      "Bihar": 9547,
+      "Nepal": 4843,
+      "Odisha": 1199,
+      "Punjab_Haryana": 5722
+    },
+    "missing_eligible": {
+      "N_kg_ha": 0,
+      "P2O5_ha": 0,
+      "K2O_ha": 0,
+      "SoilGrids_phh2o": 0,
+      "IRRIAVA": 2657,
+      "IRRINU": 5325,
+      "VARTYPE": 5294,
+      "SOILTEX": 2,
+      "DCLASS": 2,
+      "SDATE": 589,
+      "TDATE": 436,
+      "HDATE": 2457,
+      "year": 2759,
+      "total_precip": 3298
+    },
+    "available_columns": [
+      "",
+      "Merged_ID",
+      "Region",
+      "Dataset",
+      "LAT",
+      "LONG",
+      "SEASON",
+      "CRLPARHA",
+      "GEN",
+      "EDU",
+      "SOCCAT",
+      "CRARHA",
+      "HHMEM",
+      "SPRODMR",
+      "HIFAG",
+      "INFRCR",
+      "DISMR",
+      "SOPER",
+      "SOILTEX",
+      "DCLASS",
+      "PCRR",
+      "PCRRB",
+      "SDATE",
+      "SDATE_rel",
+      "TDATE",
+      "TDATE_rel",
+      "HDATE",
+      "VARTYPE",
+      "EST_line",
+      "EST_binary",
+      "SRATEHA",
+      "IRRIAVA",
+      "IRRINU",
+      "WSEV",
+      "INSEV",
+      "DISEV",
+      "DRSEV",
+      "FLSEV",
+      "LOD",
+      "TOTSSP",
+      "TOTTSP",
+      "TOTMOP",
+      "TOTGYP",
+      "TOTBOR",
+      "TOTZNSO4",
+      "Organic_fert_kg_plot",
+      "N_in_NPK",
+      "N_in_NPKS",
+      "N_in_BOFERT",
+      "N_in_FTDOFERT",
+      "N_in_STDOFERT",
+      "N_in_TTDOFERT",
+      "BUREA",
+      "FTDUREA",
+      "FTDUREADY",
+      "STDUREA",
+      "STDUREADY",
+      "TTDUREA",
+      "TTDUREADY",
+      "BDAP",
+      "FTDDAP",
+      "FTDDAPDY",
+      "STDDAP",
+      "STDDAPDY",
+      "TTDDAP",
+      "TTDDAPDY",
+      "BNPK",
+      "FTDNPK",
+      "FTDNPKDY",
+      "STDNPK",
+      "STDNPKDY",
+      "TTDNPK",
+      "TTDNPKDY",
+      "BNPKS",
+      "FTDNPKS",
+      "FTDNPKSDY",
+      "STDNPKS",
+      "STDNPKSDY",
+      "TTDNPKS",
+      "TTDNPKSDY",
+      "BOFERTAT",
+      "FTDOFERTAT",
+      "FTDOFERTDY",
+      "STDOFERTAT",
+      "STDOFERTDY",
+      "TTDOFERTAT",
+      "TTDOFERTDY",
+      "FourthTDUREA",
+      "FourthTDUREADY",
+      "yield_kg_ha",
+      "FGPRICE_quintal",
+      "Urea_price",
+      "CRARHA_riceonly",
+      "Total_landholding_ha",
+      "Largest_plot_leased_or_owned",
+      "SoilGrids_bdod",
+      "SoilGrids_cfvo",
+      "SoilGrids_clay",
+      "SoilGrids_nitrogen",
+      "SoilGrids_ocd",
+      "SoilGrids_phh2o",
+      "SoilGrids_sand",
+      "SoilGrids_silt",
+      "SoilGrids_soc",
+      "year",
+      "total_precip",
+      "num_dry_days",
+      "num_wet_days",
+      "avg_dspell_length",
+      "avg_wspell_length",
+      "monsoon_onset",
+      "monsoon_retreat",
+      "Nursery_duration",
+      "Crop_duration",
+      "Field_duration",
+      "TDATE_yday",
+      "Transplanting_year",
+      "Harvest_year",
+      "monsoon_length",
+      "P2O5_ha",
+      "K2O_ha",
+      "GYP_ha",
+      "BOR_ha",
+      "Zn_ha",
+      "Organic_ha",
+      "UREA_N",
+      "DAP_N",
+      "NPK_N",
+      "NPKS_N",
+      "OFERT_N",
+      "Total_N",
+      "N_kg_ha",
+      "PFPn",
+      "Nperc_pre_7_DAT",
+      "MaxUnsplit_Nperc_within_1_days",
+      "Nperc_7to30_DAT"
+    ]
+  },
+  "ap_eligible": {
+    "rows": 1463,
+    "years": {
+      "2017": 13,
+      "2018": 1234,
+      "2019": 216
+    },
+    "survey_collections": {
+      "AP": 1463
+    },
+    "irrigation_availability_codes": {
+      "0": 58,
+      "1": 1405
+    },
+    "variety_types": {
+      "Hybrid": 232,
+      "Improved": 937,
+      "NA": 2,
+      "Traditional_Local": 292
+    },
+    "missing": {
+      "N_kg_ha": 0,
+      "P2O5_ha": 0,
+      "K2O_ha": 0,
+      "SoilGrids_phh2o": 0,
+      "IRRIAVA": 0,
+      "IRRINU": 163,
+      "VARTYPE": 2,
+      "SOILTEX": 0,
+      "DCLASS": 0,
+      "SDATE": 0,
+      "TDATE": 0,
+      "HDATE": 0,
+      "year": 0,
+      "total_precip": 0
+    },
+    "duplicate_observation_ids": 0,
+    "published_coordinate_cells": 584,
+    "cells_with_multiple_rows": 331,
+    "summaries": {
+      "yield_kg_ha": {
+        "min": 1765.03571428571,
+        "q25": 4942.1,
+        "median": 5559.8625,
+        "q75": 6783.03225,
+        "max": 9884.2
+      },
+      "N_kg_ha": {
+        "min": 11.36683,
+        "q25": 78.24991666666675,
+        "median": 124.54092,
+        "q75": 173.714815,
+        "max": 392.40274
+      },
+      "P2O5_ha": {
+        "min": 0.0,
+        "q25": 56.83415,
+        "median": 70.7338062500001,
+        "q75": 93.8999000000001,
+        "max": 341.0049
+      },
+      "K2O_ha": {
+        "min": 0.0,
+        "q25": 37.06575,
+        "median": 74.1315000000001,
+        "q75": 92.6643750000001,
+        "max": 296.526
+      },
+      "SoilGrids_phh2o": {
+        "min": 5.80000019073486,
+        "q25": 6.5,
+        "median": 6.69999980926514,
+        "q75": 7.0,
+        "max": 7.40000009536743
+      }
+    },
+    "urea_timing": {
+      "positive_urea_after_day_60_rows": 300,
+      "positive_urea_missing_timing_rows": 0
+    },
+    "harvest_on_or_before_day_60_rows": 0,
+    "transplant_year_disagrees_with_year_column": 0,
+    "plant_to_harvest_days": {
+      "min": 70,
+      "max": 232
+    },
+    "existing_cross_region_holdout": {
+      "n": "1463",
+      "mae_q_ha": "14.730928379163911",
+      "rmse_q_ha": "18.90086391615418",
+      "r2": "-0.4413830420983462",
+      "p90_abs_error_q_ha": "32.74372851885758"
+    }
+  },
+  "historical_pilot": {
+    "rows_from_manifest": 544,
+    "districts_from_manifest": 17,
+    "columns_from_header_only": [
+      "district_id",
+      "source_district_id",
+      "district",
+      "state",
+      "year",
+      "season",
+      "crop",
+      "yield_q_ha",
+      "year_trend",
+      "soil_nitrogen",
+      "soil_ph",
+      "soil_soc",
+      "soil_clay",
+      "annual_mean_temp_c",
+      "annual_precip_mm",
+      "annual_mean_rh_pct",
+      "annual_p95_max_temp_c",
+      "weather_days",
+      "weather_start",
+      "weather_end",
+      "reference_latitude",
+      "reference_longitude"
+    ],
+    "roles_from_frozen_protocol": {
+      "fit": {
+        "n_rows": 364,
+        "n_districts": 13,
+        "row_keys_sha256": "0ac969f2e701feb9ab7b796bbeca98afb3e84ca47e7e017ae2e4510d65da4533"
+      },
+      "calibration": {
+        "n_rows": 13,
+        "n_districts": 13,
+        "row_keys_sha256": "27abe112131739ec2c4f817e7f10f9ae0829ad933ee028915a92d952054c6cd9"
+      },
+      "reserved_unseen_districts": {
+        "n_rows": 116,
+        "n_districts": 4,
+        "row_keys_sha256": "824ff2e22f12a7cc0fd262a4eef15abaf23805bb0f7d7f1ae659ab29dd46d214"
+      },
+      "future_years_known_districts": {
+        "n_rows": 39,
+        "n_districts": 13,
+        "row_keys_sha256": "b293c349f3954601bd3bdf4f965a0851bdfb63163deed01f363c5d0cb21f7414"
+      },
+      "joint_unseen_district_and_future_years": {
+        "n_rows": 12,
+        "n_districts": 4,
+        "row_keys_sha256": "9df2ac99ad05d1d89e14517481f6e1c8f6ab3ec2929200be450fa1dd6850ca49"
+      }
+    },
+    "reserved_outcome_rows_read": false,
+    "reserved_outcomes_scored": false
+  },
+  "synthetic_crop_counts": {
+    "Cotton": 500,
+    "Groundnut": 500,
+    "Maize": 500,
+    "Rice": 500,
+    "Sugarcane": 500,
+    "Wheat": 500
+  }
+}

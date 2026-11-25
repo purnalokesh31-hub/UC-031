@@ -97,3 +97,40 @@ uses the same parser and persistence path. Corrupt-startup and quota failures
 were verified with storage regression tests rather than by modifying the user's
 browser storage. Offline checks used a stopped local server, not an OS network
 setting change. No production-origin data, model files or deployment edits changed.
+
+## Step 2 rice data and proposed use case — 25 November 2026
+
+Created research/RICE_USE_CASE.md with a proposed AP Kharif transplanted-rice
+forecast at day 60 after transplanting, intended for agronomist pilot inspection
+and measured-harvest follow-up. Historical reconstruction remains development
+work; target grain basis, input availability and independent validation remain gates.
+
+Created and executed research/audit_rice_readiness.py. It profiles the already
+explored CIMMYT survey, checks its source checksum and reproduces the saved
+benchmark's filter counts. It reads only the historical pilot's manifest,
+frozen protocol and CSV header. No reserved pilot outcome row is loaded or scored.
+
+Audit output: research/audits/2026-11-25/rice_data_readiness.json.
+
+Observed results:
+
+```json
+{"eligible_survey_rows":31181,"eligible_ap_rows":1463,"ap_years":{"2017":13,"2018":1234,"2019":216},"positive_urea_after_day_60_rows":300,"positive_urea_missing_timing_rows":0,"harvest_on_or_before_day_60_rows":0,"reserved_outcome_rows_read":false}
+```
+
+Reconciled region/year counts, 584 approximate AP coordinate cells, 331 multi-row
+cells, transplant-year consistency, and the frozen historical role total of 544.
+Reviewed the local XLSX codebook via its XML content. Confirmed whole-season
+fertilizer definitions, oxide P/K units, mapped pH and harvest-derived variables.
+Source MD5s match the existing metadata and the current CIMMYT v3.1 record.
+Reviewed saved AP cross-region error: MAE 14.73 q/ha, R2 -0.441; this is not a
+new AP-trained or day-60 forecast result.
+
+Primary source checks: CIMMYT v3.1 confirms two-decimal coordinate truncation and
+CC0; the source article's author-hosted PDF describes farmer-reported AP yield
+labels and retrospective surveys. These checks do not establish field accuracy.
+
+No model was fitted, no new weather was downloaded, no source data/model release
+was changed, and no district reserved outcomes were inspected. Unrelated deployment
+edits remain excluded. The next action is an as-of-day-60 feature availability and
+fertilizer reconciliation audit, followed by a declared development protocol.

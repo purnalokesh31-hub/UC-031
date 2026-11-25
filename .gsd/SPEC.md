@@ -15,3 +15,10 @@ No new trained models, external deployment, or changes to scientific claims of f
 
 ## Browser follow-up (authorized)
 Verify field save/edit/reload, backup export/restore/rejection, and offline shell/draft persistence. Repair confirmed issues, preserve existing records, and capture browser evidence.
+
+## Step 2 rice scope (authorized)
+
+Audit existing rice sources and codebook, reproduce cohort counts, inspect saved
+evaluation evidence, and document a realistic proposed prediction contract. Keep
+source files and model releases unchanged. Do not read or score the district
+pilot's reserved outcomes, train a model, or contact data owners in this step.
