@@ -75,3 +75,4 @@ Once deployed, visit your Cloud Run URL:
 - **Health Endpoint:** `https://your-service-url.run.app/health`
 - **Interactive OpenAPI Docs:** `https://your-service-url.run.app/docs`
 - **Programmatic Yield API:** `POST https://your-service-url.run.app/yield/predict`
+

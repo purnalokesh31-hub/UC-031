@@ -17,3 +17,4 @@ artifacts/
 tempmediaStorage/
 backend/data/disease_scans.db-shm
 backend/data/disease_scans.db-wal
+

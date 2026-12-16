@@ -28,3 +28,4 @@ steps:
 
 images:
   - 'gcr.io/$PROJECT_ID/cropguard-ai:$COMMIT_SHA'
+
