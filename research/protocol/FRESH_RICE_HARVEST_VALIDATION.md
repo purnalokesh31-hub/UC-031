@@ -142,9 +142,11 @@ and a new development protocol.
 6. Release only after target/input integrity checks and predictive criteria pass,
    with explicit scope, unsupported-input handling, monitoring and rollback.
 
-The current browser collection is a first step: local drafts, dated snapshots,
-source references and backup preservation. It does not yet provide central study
-registration, independent timestamp receipts, uploaded evidence verification or
-the measured-harvest entry/aggregation workflow defined here. Those are subsequent
-implementation requirements; existing generic app harvest logs are insufficient
-for this validation contract.
+Implementation update, 16 December 2026: the app now provides local linked harvest
+entry, multiple weighing lots, completion/failure/missing status, evidence references,
+observed-basis mass/yield aggregation and append-only follow-up records in backups.
+It deliberately withholds a standardized validation target and does not treat
+records as independently reviewed. Central study registration, independent timestamp
+receipts, uploaded evidence verification, finalized moisture/cleaning conventions,
+target standardization and independent cohort allocation remain subsequent work.
+Generic app harvest logs remain separate from this rice validation collection.

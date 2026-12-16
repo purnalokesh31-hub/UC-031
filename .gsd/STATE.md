@@ -73,3 +73,17 @@ HTML/asset pairing, Vary: Origin matching for static files, immediate registrati
 and visible installation status. After fix, server-stopped reload/save/reload passed
 on isolated port 4179. Screenshots: artifacts/rice-day60-*.jpg. Full network/device
 disconnection was not simulated; the test stopped the local preview server.
+
+16 December 2026: linked measured-harvest entry implemented below Rice day 60.
+Exact snapshot linkage; study farm/plot/assessor; completion/failure/missing status;
+harvest footprint/evidence; multiple distinct gross/tare lots, unit/basis/moisture,
+scale checks and evidence. Whole-plot observed paddy kg and q/ha use one planted
+and one harvested denominator; no moisture/milling conversions or standardized
+validation labels. Failures retain explicit evidence; missing never becomes zero.
+Drafts and append-only corrections round-trip via riceHarvestDraft/riceHarvests.
+Duplicate crop-season roots, branches and broken snapshot references are rejected.
+35 tests pass and actual provider/page SSR integration passes. Browser preview
+failed to attach; interactive layout/save/offline checks for this new form remain
+unverified. See JOURNAL.md and docs/RICE_DAY60_COLLECTION.md for commands/limits.
+Next work: interactive browser checks, independent study registration/timestamp
+receipts, evidence review and agreement on target moisture/cleaning convention.

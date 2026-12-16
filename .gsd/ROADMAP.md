@@ -18,3 +18,10 @@
 2. Add the rice collection screen, draft persistence and backup compatibility.
 3. Define fresh harvest linkage, measurements and validation cohort requirements.
 4. Verify unit tests, production build and real browser collection/reload checks.
+
+## Linked measured harvest entry
+
+1. Define harvest draft/snapshot validation, lot aggregation and missingness rules.
+2. Add linked harvest form, correction history and backup restoration support.
+3. Test area/weight conversions, incomplete/failure handling and linkage integrity.
+4. Verify production build and browser collection; document remaining study gates.

@@ -55,3 +55,13 @@ append-only snapshots; integrate drafts/records into validated backups without
 breaking older workspaces. Do not connect the unvalidated baseline to inference.
 Define linked fresh measured-harvest data and independent validation requirements.
 Verify calculations, invalid inputs, backup round trips, UI persistence and layout.
+
+## Linked measured rice harvest entry (authorized)
+
+Implement the next collection step: exact day-60 snapshot linkage, measured lots,
+gross/tare/unit/basis/moisture, scale and assessor evidence, harvested area and
+completion/failure/missing statuses. Preserve editable drafts and append-only
+corrections in validated backups. Calculate descriptive observed-basis yield only
+when whole-plot quantities and completion support it; do not invent moisture or
+milling conversions or certify model validation. Verify calculations, references,
+recovery, build and browser behavior where available. No model promotion.

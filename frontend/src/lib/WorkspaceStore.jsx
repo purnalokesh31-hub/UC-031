@@ -115,7 +115,7 @@ export function WorkspaceProvider({ children }) {
       setRestoreRequest(null);
       // Remount forms/results so a pre-import draft cannot overwrite the restore.
       setWorkspaceRevision(value => value + 1);
-      return { success: true, count: { fields: data.fields.length, history: data.history.length, harvests: data.harvests.length, rice: data.riceDay60.length } };
+      return { success: true, count: { fields: data.fields.length, history: data.history.length, harvests: data.harvests.length, rice: data.riceDay60.length, riceHarvests: data.riceHarvests.length } };
     } catch (err) {
       return { success: false, error: err.message || "Could not parse JSON backup file." };
     }
@@ -161,7 +161,7 @@ export function WorkspaceStatus() {
   const confirmRestore = () => {
     const result = importBackup(pendingBackup.raw);
     if (result.success) {
-      setImportStatus(`Restored and saved: ${result.count.fields} fields, ${result.count.history} analyses, ${result.count.harvests} harvest logs, ${result.count.rice} day-60 rice snapshots.`);
+      setImportStatus(`Restored and saved: ${result.count.fields} fields, ${result.count.history} analyses, ${result.count.harvests} harvest logs, ${result.count.rice} day-60 rice snapshots, ${result.count.riceHarvests} linked rice harvest records.`);
       setPendingBackup(null);
     } else setImportStatus(`Import failed: ${result.error}. Current records were preserved.`);
   };
@@ -186,7 +186,7 @@ export function WorkspaceStatus() {
       </details>
       {recoveryRaw !== null && <button type="button" onClick={exportPrevious}>Export previous saved data</button>}
       {pendingBackup && <section aria-label="Review backup restoration">
-        <p>Backup contains {pendingBackup.data.fields.length} fields, {pendingBackup.data.history.length} analyses, {pendingBackup.data.harvests.length} harvest logs and {pendingBackup.data.riceDay60.length} day-60 rice snapshots. Restoring replaces this device's workspace and drafts. The previous saved data will be preserved for export.</p>
+        <p>Backup contains {pendingBackup.data.fields.length} fields, {pendingBackup.data.history.length} analyses, {pendingBackup.data.harvests.length} harvest logs, {pendingBackup.data.riceDay60.length} day-60 rice snapshots and {pendingBackup.data.riceHarvests.length} linked rice harvest records. Restoring replaces this device's workspace and drafts. The previous saved data will be preserved for export.</p>
         <button type="button" onClick={confirmRestore}>Restore backup</button>
         <button type="button" onClick={() => setPendingBackup(null)}>Cancel restore</button>
       </section>}

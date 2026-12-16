@@ -301,3 +301,59 @@ Evidence:
   were read/created; browser records are explicitly named test records.
 
 Pre-existing deployment edits and course-registration-management were preserved.
+
+## Linked measured rice harvest entry — 16 December 2026
+
+Implemented frontend/src/components/RiceHarvest.jsx within RiceDay60, with a top
+shortcut. Added harvest domain validation and observed-weight aggregation in
+src/lib/riceHarvest.js. Select the exact saved input snapshot, record stable study
+farm/plot/assessor references, dates, harvested footprint/method/evidence, losses,
+completion/failure/missing status and all weighing lots. Lots retain gross/tare,
+kg/q/tonne units, paddy/milled/other basis, whole-plot/crop-cut/estimate method,
+coverage, measured moisture basis/method/evidence, scale checks and condition.
+
+Unknown quantities are retained in incomplete snapshots; missing follow-up does
+not yield zero. Complete whole-plot weighed paddy produces observed kg and q/ha
+per planted vs harvested hectare. No moisture/milling/cleaning normalization or
+standardized training label is inferred. A declared zero-grain failure requires
+zero harvested footprint, no lots, loss reason and verification evidence; it is
+retained for later independent target building. Estimates and crop cuts withhold
+the whole-plot measured aggregate. Invalid measurements also withhold the preview.
+
+New optional riceHarvestDraft/riceHarvests collections are integrated into startup,
+backup import/export and recovery. Imports validate exact snapshot references,
+unique lots, crop-season root uniqueness and linear same-snapshot correction chains.
+Known study plot IDs must match the linked input snapshot. Saves recheck the latest
+persisted state before appending. Older workspaces gain empty harvest collections.
+Correction/follow-up needs a reason and preserves original capture metadata.
+
+Evidence: `npm test` returned 35 pass, 0 fail. New cases verify mixed unit lot
+aggregation (3,000 kg / 2 planted ha = 15 q/ha; / 1.5 harvested ha = 20 q/ha), acres,
+pending/failure/missing handling, no fabricated moisture correction, invalid
+weights/dates/areas, duplicate lot references, exact linkage, correction conflicts,
+deep copies, study identity and backup rollback/restore. Existing rice, backup
+and offline-worker tests continue passing.
+
+`npm run verify:rice-harvest` (node build/verifyHarvestRender.mjs) passed: actual
+WorkspaceProvider + RiceDay60 render restored input snapshots, saved harvest,
+editable lot draft, observed mass and withheld standardized yield. The first SSR
+attempt tried loading CommonJS React as a Vite source module and failed; using
+normal package imports fixed the verification harness. Production build passes
+recorded separately below after final changes.
+
+Browser inventory exposed only IAB and MCP Apps surfaces; creating the local IAB
+preview timed out and subsequent inventory returned no attached tabs. Interactive
+browser save/reload/layout/offline tests for the new harvest form were not completed;
+no screenshot or browser pass is claimed. Existing previous-turn screenshots do
+not verify this new UI. Local preview was used only for attempted verification.
+
+Operator guidance and fresh harvest contract now describe implemented collection
+and remaining gates: independently verified timestamp receipts, study registry,
+measurement review, agreed moisture/cleaning basis and fresh cohort allocation.
+App prediction releases and district lockbox data were not changed/read. Existing
+deployment edits and course-registration-management were preserved.
+
+Final harvest verification: production build completed successfully (1,967 modules,
+22 emitted assets). All 22 assets are present in the generated offline precache.
+`npm test`: 35/35 pass; `node build/verifyHarvestRender.mjs`: PASS. Scoped diff
+whitespace check passed. The interactive browser limitation remains as stated.

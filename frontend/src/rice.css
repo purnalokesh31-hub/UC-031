@@ -1,5 +1,8 @@
 .rice-page { max-width: 1060px; }
 .rice-page > .feature-card { margin-bottom: 24px; }
+.rice-harvest { margin: 32px 0; }
+.rice-harvest > .feature-card { margin-bottom: 24px; }
+.rice-harvest .feature-page-heading h2 { font-size: 1.7rem; }
 .rice-page section[aria-labelledby] > .feature-two,
 .rice-page section[aria-labelledby] > label { margin-bottom: 16px; }
 .rice-page h2 { margin-top: 12px; }

@@ -80,6 +80,42 @@ with the field study's data records.
 The complete [fresh harvest validation contract](../research/protocol/FRESH_RICE_HARVEST_VALIDATION.md)
 defines exact snapshot linkage, independently measured harvest lots and areas,
 grain/moisture basis, failure/missingness handling and fresh evaluation design.
-The screen includes a field checklist. A dedicated measured-harvest entry workflow,
-independent timestamps and the study registry remain to be implemented. Generic
-harvest feedback linked to synthetic predictions is not a validated rice label.
+The screen now includes **Record the rice harvest** below the day-60 snapshots,
+with a shortcut near the top. This saves a separate linked harvest record; generic
+harvest feedback linked to synthetic predictions remains separate. Independent
+timestamps, a controlled study registry and standardization/review remain outstanding.
+
+## Linked harvest entry (16 December 2026)
+
+Choose the exact saved day-60 snapshot, then record the study farm/plot references
+and assessor. A known study plot ID must match its input snapshot. Select incomplete,
+complete, confirmed no-grain crop failure or missing follow-up. Record the status
+date and actual harvested footprint with method/evidence. This is one footprint
+across all passes; it must not be repeated for each weighing lot.
+
+Add one distinct lot for each weighing pass: reference, harvest and measurement
+dates, plot/pass coverage, measurement method, gross and tare weights in the same
+unit, grain basis, scale/check/evidence, measured moisture and its basis/method,
+grain condition and assessor. Explicit zero tare means the scale already gave a
+net grain reading. Unknown tare remains blank. Preserve sample crop cuts and farmer
+estimates as their own methods rather than claiming whole-plot measured production.
+
+For complete whole-plot weighed unmilled paddy, the app sums net kg and shows
+observed-basis q/ha using (a) the linked planted area and (b) the harvested footprint.
+It applies no moisture, cleaning or milling conversion. Standardized validation
+yield remains unavailable. Missing weights/completion and unsuitable measurement
+or product bases withhold the aggregate. A no-grain failure is explicitly retained
+with evidence; the app does not create a standardized zero target automatically.
+
+Partial harvests retain known lots as incomplete. Missing follow-up requires a
+reason and cannot become zero. A completed record requires dates, quantity evidence
+and scale checks for measured weights. Every correction/follow-up adds a new record
+and reason, preserving the original. Continue the latest record rather than creating
+another copy for the same field/crop season; the exact input snapshot link is fixed.
+
+`riceHarvestDraft` saves editable progress; `riceHarvests` stores captured records.
+Workspace export/restoration preserves them and rejects orphaned references,
+duplicate season roots and conflicting correction chains. Old workspaces default
+to empty harvest collections. Individual harvest exports are evidence copies;
+use a full workspace backup for restoration. Capture times remain unverified device
+times. Local records do not automatically enter model training or certify validation.

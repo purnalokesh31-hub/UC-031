@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { downloadJSON, newId, useWorkspace } from "../lib/WorkspaceStore";
+import RiceHarvest from "../components/RiceHarvest";
 import { RICE_OPTIONS, captureTiming, createRiceSnapshot, localDate, newApplication, newRiceDraft, riceCollectionGaps, summarizeRice } from "../lib/riceDay60";
 
 const format = n => n == null ? "Unknown" : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -67,6 +68,7 @@ export default function RiceDay60() {
   const viewed = store.riceDay60.find(r => r.id === viewId);
   return <main className="page-content rice-page">
     <header className="feature-page-heading"><div><p className="dashboard-eyebrow">RICE FIELD RECORDS</p><h1>Capture the crop at day 60.</h1><p>Dated field inputs for future validation. This screen collects records; it does not produce a yield prediction.</p></div></header>
+    <button type="button" className="btn-ghost" onClick={() => document.getElementById("harvest-heading")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Go to measured harvest entry ↓</button>
     <p className="feature-notice">Drafts and snapshots stay on this device and are included in workspace backups. Save a snapshot on day 60; later entry is labelled late. Capture times use the device clock and need independent verification for a field study.</p>
     <form className="feature-card feature-form" onSubmit={save} noValidate aria-label="Day-60 rice record">
       <section aria-labelledby="rice-field-heading"><h2 id="rice-field-heading">1. Field and crop season</h2>
@@ -127,7 +129,8 @@ export default function RiceDay60() {
       </article>)}
       {viewed && <section aria-label="Saved rice snapshot" className="rice-snapshot"><h3>Snapshot detail</h3><p>{viewed.id} · {timingLabel(captureTiming(viewed))}</p><NutrientSummary draft={viewed.inputs} /><details><summary>View all recorded inputs</summary><SnapshotInputs record={viewed} /></details><details><summary>Collection gaps</summary><ul>{riceCollectionGaps(viewed.inputs).map(gap => <li key={gap}>{gap}</li>)}</ul></details><button className="btn-ghost" onClick={() => setViewId(null)}>Close detail</button></section>}
     </section>
-    <section className="feature-card rice-harvest-checklist"><h2>At harvest: what to measure</h2><p>Link the measured harvest to the field, crop-season reference and exact day-60 snapshot ID above. Harvest collection is a separate follow-up; this screen does not create a measured yield.</p><ul>
+    <RiceHarvest />
+    <section className="feature-card rice-harvest-checklist"><h2>At harvest: what to measure</h2><p>Link each harvest above to the exact day-60 snapshot. Keep original measurements and evidence for independent review.</p><ul>
       <li>Harvest date, actual harvested area and how it was measured, including partial harvests and crop failures.</li>
       <li>Weighed grain quantity, units, weighing method, scale check and evidence references. Keep farmer estimates separate.</li>
       <li>Unmilled paddy versus milled grain, measured moisture percentage, wet/dry basis, impurities and any conversion method.</li>
