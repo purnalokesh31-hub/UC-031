@@ -10,6 +10,7 @@ import "./journey.css";
 import "./rice.css";
 import "./navigation.css";
 import "./farmToday.css";
+import "./farmWorkspace.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

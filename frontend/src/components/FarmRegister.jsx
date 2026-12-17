@@ -1,8 +1,11 @@
+import { Sprout, Wallet, Coins, Droplets, Package, Leaf, CloudRain, Truck, MessageCircle, ClipboardCheck, Languages } from "lucide-react";
 import { Forecast } from "./FarmTools";
 import { useEffect, useRef, useState } from "react";
 import { activities, quantityIssue, seasonTotals, validActivity } from "../lib/farmActivity";
 import { downloadJSON, newId, useWorkspace } from "../lib/WorkspaceStore";
 import { localDate } from "../lib/riceDay60";
+
+const activityIcons = { observation:Sprout, expense:Wallet, income:Coins, water:Droplets, purchase:Package, usage:Leaf, loss:CloudRain, logistics:Truck, consultation:MessageCircle, review:ClipboardCheck };
 
 export default function FarmRegister({ field }) {
   const { store, update } = useWorkspace();
@@ -50,7 +53,7 @@ export default function FarmRegister({ field }) {
     }
     if (!validActivity(row)) return setMessage(t("Check the date, season, quantity and note.", "తేదీ, సీజన్, పరిమాణం, వివరాలు తనిఖీ చేయండి."));
     update(current => ({ activities: [...(current.activities || []), row] }));
-    form.reset(); setNote(""); setPhoto(""); setMessage(t("Entry added. Check device save status above.", "నమోదు జోడించబడింది."));
+    form.reset(); form.elements.activity.value = kind; setNote(""); setPhoto(""); setMessage(t("Entry added. Check device save status above.", "నమోదు జోడించబడింది."));
   };
   const attach = async e => {
     const input = e.target;
@@ -73,12 +76,16 @@ export default function FarmRegister({ field }) {
   };
   const unit = activities[kind][2];
   return <section className="feature-card farm-register" lang={telugu ? "te" : "en"}>
-    <h2>{t("Field notebook", "పొలం నమోదు పుస్తకం")} · {field.name}</h2>
-    <button className="btn-ghost" onClick={() => setTelugu(!telugu)}>{telugu ? "English" : "తెలుగులో నమోదు"}</button>
+    <header className="register-masthead"><h2>{t("Field notebook", "పొలం నమోదు పుస్తకం")} · {field.name}</h2>
+    <button className="btn-ghost" onClick={() => setTelugu(!telugu)}><Languages size={16} aria-hidden="true" />{telugu ? "English" : "తెలుగులో నమోదు"}</button></header>
     <form onSubmit={save}>
+      <fieldset className="activity-picker"><legend>{t("Activity", "కార్యకలాపం")}</legend><div>{Object.entries(activities).map(([key, labels]) => {
+        const Icon = activityIcons[key];
+        return <label key={key}><input type="radio" name="activity" value={key} checked={kind === key} onChange={() => setKind(key)} /><span><Icon size={19} aria-hidden="true" />{labels[telugu ? 1 : 0]}</span></label>;
+      })}</div></fieldset>
       <label>{t("Season", "సీజన్")}<input required list="register-seasons" value={season} onChange={e => setSeason(e.target.value)} placeholder="Kharif 2026" /></label>
       <datalist id="register-seasons">{seasons.map(s => <option key={s}>{s}</option>)}</datalist>
-      <label>{t("Activity", "కార్యకలాపం")}<select value={kind} onChange={e => setKind(e.target.value)}>{Object.entries(activities).map(([key, labels]) => <option key={key} value={key}>{labels[telugu ? 1 : 0]}</option>)}</select></label>
+
       <label>{t("Activity or planned date", "తేదీ")}<input name="date" type="date" defaultValue={localDate()} required /></label>
       {["purchase","usage"].includes(kind) && <label>{t("Product and grade", "ఎరువు పేరు మరియు గ్రేడ్")}<input name="product" required /></label>}
       {unit && <label key={kind}>{t("Quantity", "పరిమాణం")} ({unit})<input name="quantity" type="number" step="any" min="0" required={["purchase","usage","income","expense"].includes(kind)} /></label>}
