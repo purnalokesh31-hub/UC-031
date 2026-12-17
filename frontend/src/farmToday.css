@@ -59,3 +59,31 @@
 .farm-register :is(input,select,textarea,button) { min-height: 44px; padding: .6rem; }
 .farm-register img { max-width: 100%; max-height: 20rem; object-fit: contain; }
 .farm-register summary { cursor: pointer; padding-block: .75rem; }
+
+.farm-today-heading {
+  padding: clamp(24px,5vw,58px); border-radius: 22px;
+  background: linear-gradient(95deg,rgba(16,49,34,.97) 8%,rgba(20,57,39,.86) 50%,rgba(23,55,39,.48)),url("./assets/hero.png") center 55% / cover;
+  color: white; margin-bottom: 1rem;
+}
+.farm-today-heading h1 { color: #fff; font-size: clamp(2rem,5vw,3.65rem); letter-spacing: -.045em; }
+.farm-today-heading p { color: #e0eddc; }
+.farm-date { display:flex; align-items:center; gap:.55rem; font-weight:600; }
+.farm-today-heading .btn-ghost { background:#fff; color:#234935; border-color:#fff; }
+.farm-sections { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:5px; border:1px solid #d5dfd4; border-radius:14px; background:#f1f5ef; margin-bottom:24px; }
+.farm-sections button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; border:0; border-radius:10px; background:transparent; color:#344d3c; font:inherit; font-weight:600; cursor:pointer; }
+.farm-sections button[aria-current] { color:white; background:#28593e; }
+.farm-today [hidden] { display:none !important; }
+.farm-tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; align-items:start; }
+.farm-tools-grid summary,.farm-register summary { font-weight:650; color:#284e3a; cursor:pointer; }
+.farm-register form { max-width:52rem; grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:1rem; }
+.farm-register :is(input:not([type=checkbox]),select,textarea) { width:100%; min-width:0; border-radius:8px; background:white; border:1px solid #aebfb1; color:#233f2d; font:inherit; }
+.farm-register label { font-weight:600; color:#304a37; }
+.farm-register form :is(label:has(textarea),label:has(input[type=file]),img,.btn-primary) { grid-column:1/-1; }
+.farm-register textarea { min-height:92px; }
+.farm-register details { padding:.5rem 0; border-top:1px solid #d1ddce; }
+.farm-today :focus-visible { outline:3px solid #9c631c; outline-offset:3px; }
+@media (max-width:650px) {
+  .farm-sections { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .farm-register form { grid-template-columns:minmax(0,1fr); }
+  .farm-today-heading .btn-ghost { align-self:start; }
+}
