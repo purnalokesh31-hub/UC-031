@@ -32,3 +32,10 @@ export function seasonTotals(rows) {
   }
   return result;
 }
+
+export function quantityIssue(entry) {
+  if (activities[entry.kind]?.[2] && entry.quantity === null && entry.basis !== "unknown") {
+    return "missing";
+  }
+  return null;
+}

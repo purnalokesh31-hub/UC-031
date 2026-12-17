@@ -1,6 +1,6 @@
 import { Forecast } from "./FarmTools";
 import { useEffect, useRef, useState } from "react";
-import { activities, seasonTotals, validActivity } from "../lib/farmActivity";
+import { activities, quantityIssue, seasonTotals, validActivity } from "../lib/farmActivity";
 import { downloadJSON, newId, useWorkspace } from "../lib/WorkspaceStore";
 import { localDate } from "../lib/riceDay60";
 
@@ -43,6 +43,11 @@ export default function FarmRegister({ field }) {
     const row = { id: newId(), recorded: new Date().toISOString(), date: data.get("date"), fieldId: field.id,
       kind, season: season.trim(), note: note.trim(), quantity: quantity ? Number(quantity) : null,
       basis: data.get("basis") || "unknown", product: String(data.get("product") || "").trim(), photo };
+    if (quantityIssue(row)) {
+      setMessage(t("Enter the measured or estimated quantity, or choose Unknown if you do not have a reading.", "కొలిచిన లేదా అంచనా పరిమాణాన్ని నమోదు చేయండి. విలువ తెలియకపోతే తెలియదు ఎంచుకోండి."));
+      form.elements.quantity?.focus();
+      return;
+    }
     if (!validActivity(row)) return setMessage(t("Check the date, season, quantity and note.", "తేదీ, సీజన్, పరిమాణం, వివరాలు తనిఖీ చేయండి."));
     update(current => ({ activities: [...(current.activities || []), row] }));
     form.reset(); setNote(""); setPhoto(""); setMessage(t("Entry added. Check device save status above.", "నమోదు జోడించబడింది."));

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { seasonTotals, validActivity } from "./farmActivity.js";
+import { quantityIssue, seasonTotals, validActivity } from "./farmActivity.js";
 import { emptyWorkspace, parseWorkspace } from "./workspaceBackup.js";
 const field = {id:"east", name:"East", area:2, areaUnit:"ha"};
 const row = {id:"purchase-1", fieldId:"east", season:"Kharif", date:"2026-06-10", recorded:"2026-06-11T10:30:00Z",
@@ -17,4 +17,12 @@ test("register rejects impossible dates, unsafe photo types and absent prices", 
 test("fertilizer stock uses matching grades and cash totals stay separate", () => {
   const totals = seasonTotals([row,{...row,kind:"usage",quantity:20,product:" UREA "},{...row,kind:"income",quantity:900},{...row,kind:"expense",quantity:75}]);
   assert.equal(totals.stock.get("urea"),30); assert.equal(totals.income,900); assert.equal(totals.expense,75);
+});
+
+test("irrigation records distinguish a missing reading from a measured zero", () => {
+  const irrigation = {...row, kind:"water", quantity:null};
+  assert.equal(quantityIssue(irrigation), "missing");
+  assert.equal(quantityIssue({...irrigation,basis:"estimated"}), "missing");
+  assert.equal(quantityIssue({...irrigation,basis:"unknown"}), null);
+  assert.equal(quantityIssue({...irrigation,quantity:0}), null);
 });
