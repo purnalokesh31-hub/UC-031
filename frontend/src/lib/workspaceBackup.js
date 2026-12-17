@@ -1,10 +1,11 @@
+import { validActivity } from "./farmActivity.js";
 import { assertRiceDraft, assertRiceSnapshot } from "./riceDay60.js";
 import { assertHarvestDraft, assertHarvestSnapshot, harvestLinkErrors } from "./riceHarvest.js";
 // Shared by startup, cross-tab updates and backup import. Never trust JSON shape.
 export const WORKSPACE_KEY = "cropguard.workspace.v1";
 export const RECOVERY_KEY = `${WORKSPACE_KEY}.before-restore`;
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
-export const emptyWorkspace = () => ({ version: 1, fields: [], history: [], harvests: [], draft: null, metrics: null, riceDay60: [], riceDraft: null, riceHarvests: [], riceHarvestDraft: null });
+export const emptyWorkspace = () => ({ version: 1, activities: [], fields: [], history: [], harvests: [], draft: null, metrics: null, riceDay60: [], riceDraft: null, riceHarvests: [], riceHarvestDraft: null });
 const crops = ["Rice", "Wheat", "Maize", "Cotton", "Sugarcane", "Groundnut"];
 const features = ["N", "P", "K", "pH", "moisture", "temperature", "humidity", "rainfall"];
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -114,8 +115,11 @@ export function parseWorkspace(raw) {
     seenHarvests.set(record.id, record);
   }
   if (data.riceHarvestDraft != null) assertHarvestDraft(data.riceHarvestDraft);
+  const activities = data.activities === undefined ? [] : data.activities;
+  uniqueRecords(activities, "farm activity");
+  requireValue(activities.every(row => validActivity(row) && data.fields.some(field => field.id === row.fieldId)), "farm activity details or field");
   // Only known top-level data crosses into application state.
-  return { ...emptyWorkspace(), fields: data.fields, history: data.history, harvests: data.harvests,
+  return { ...emptyWorkspace(), activities, fields: data.fields, history: data.history, harvests: data.harvests,
     draft: data.draft ?? null, metrics: safeMetrics(data.metrics), riceDay60, riceDraft: data.riceDraft ?? null,
     riceHarvests, riceHarvestDraft: data.riceHarvestDraft ?? null };
 }

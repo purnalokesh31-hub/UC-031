@@ -25,3 +25,12 @@
 2. Add linked harvest form, correction history and backup restoration support.
 3. Test area/weight conversions, incomplete/failure handling and linkage integrity.
 4. Verify production build and browser collection; document remaining study gates.
+
+## Farmer daily workflow
+
+1. Derive date-aware tasks, latest crop-season records and deduplicated timelines.
+2. Add Today screen with field filters and safe links into the existing forms.
+3. Add live record checks with explanations and field-focus actions.
+4. Verify rule boundaries, restored-data rendering, build and browser availability.
+
+Farmer prototype expansion: daily crop calendar and record checks, bilingual evidence notebook, operations registers, field reports, cooperative summaries, weather, and manual device transfer. Next dependencies are hosted identity and scoped grants, authenticated review and independently measured prospective outcomes.

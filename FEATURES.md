@@ -126,3 +126,13 @@ main action. Reset to sample offers Undo reset
 until a new edit, crop or field selection. The result opens with the yield and
 field total; expand Compare classical & quantum estimates for model details.
 Numeric inputs and mobile actions have larger touch targets.
+
+## Farmer prototype
+
+Open **Today**, choose a field in the timeline, then open its **Field notebook**. The dashboard derives day-60 tasks from crop dates and links to the exact input or harvest record. Future checkpoints can be downloaded into a calendar with a one-day reminder.
+
+The English/Telugu notebook records dated observations, finances, irrigation volumes, fertilizer movements by product and grade, crop loss, logistics, consultation questions and reviewer responses. Review voice transcripts before saving. Each entry can include a compressed photo. Select a season to compare dated photos, view financial and inventory totals, or export a field report with an optional date range and photos. Inventory totals cover manually entered notebook movements. Agronomist responses are entered on-device and reviewer identity is unverified.
+
+The cooperative overview accepts explicitly shared field-season reports and counts evidence and harvest arrangements. The weather panel requests a three-day Open-Meteo forecast only after the farmer chooses Load forecast. Forecast retrieval time and precipitation probability are shown.
+
+The prototype uses device storage and backups. Compatible browsers can update a selected backup in a user-managed synced folder and detect changes since selection. Account hosting, automatic reconciliation, revocable online access, signed reviewer approvals, full-app Telugu translation, and independent prospective rice prediction metrics remain outstanding. Downloaded reports can be retained by recipients.

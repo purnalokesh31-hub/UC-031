@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { downloadJSON, newId, useWorkspace } from "../lib/WorkspaceStore";
 import RiceHarvest from "../components/RiceHarvest";
+import RecordChecks from "../components/RecordChecks";
+import CollectionRequest from "../components/CollectionRequest";
+import { riceRecordChecks } from "../lib/farmInsights";
 import { RICE_OPTIONS, captureTiming, createRiceSnapshot, localDate, newApplication, newRiceDraft, riceCollectionGaps, summarizeRice } from "../lib/riceDay60";
 
 const format = n => n == null ? "Unknown" : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -36,7 +39,7 @@ function SnapshotInputs({ record }) {
 }
 
 export default function RiceDay60() {
-  const { store, update, storageError } = useWorkspace();
+  const { store, update, storageError, collectionRequest } = useWorkspace();
   const [draft, setDraft] = useState(() => ({ ...newRiceDraft(), ...store.riceDraft }));
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -46,6 +49,14 @@ export default function RiceDay60() {
   const set = (key, value) => persist({ ...draft, [key]: value });
   const changeApplication = (id, key, value) => persist({ ...draft, applications: draft.applications.map(a => a.id === id ? { ...a, [key]: value } : a) });
   const selectedField = store.fields.find(f => f.id === draft.fieldId);
+  const request = collectionRequest?.kind === "rice" ? collectionRequest : null;
+  const requestedRecord = request && store.riceDay60.find(r => r.id === request.recordId);
+  const requestedField = request && store.fields.find(f => f.id === request.fieldId);
+  useEffect(() => {
+    if (!request) return;
+    const frame = requestAnimationFrame(() => document.getElementById("rice-input-form")?.scrollIntoView({ block: "start", behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [request?.id]);
   const chooseField = id => {
     const field = store.fields.find(f => f.id === id);
     persist({ ...newRiceDraft(), fieldId: id, area: String(field?.area || ""), areaUnit: field?.areaUnit || "ha", village: field?.location || "" });
@@ -70,7 +81,13 @@ export default function RiceDay60() {
     <header className="feature-page-heading"><div><p className="dashboard-eyebrow">RICE FIELD RECORDS</p><h1>Capture the crop at day 60.</h1><p>Dated field inputs for future validation. This screen collects records; it does not produce a yield prediction.</p></div></header>
     <button type="button" className="btn-ghost" onClick={() => document.getElementById("harvest-heading")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Go to measured harvest entry ↓</button>
     <p className="feature-notice">Drafts and snapshots stay on this device and are included in workspace backups. Save a snapshot on day 60; later entry is labelled late. Capture times use the device clock and need independent verification for a field study.</p>
-    <form className="feature-card feature-form" onSubmit={save} noValidate aria-label="Day-60 rice record">
+    <form id="rice-input-form" className="feature-card feature-form" onSubmit={save} noValidate aria-label="Day-60 rice record">
+      <CollectionRequest request={request} name={requestedField?.name || requestedRecord?.fieldSnapshot.name || "this field"} hasDraft={!!draft.fieldId} onOpen={() => {
+        if (requestedRecord) persist({ ...newRiceDraft(), ...JSON.parse(JSON.stringify(requestedRecord.inputs)), amendsRecordId: requestedRecord.id });
+        else if (store.riceDraft?.fieldId === request.fieldId) persist({ ...newRiceDraft(), ...store.riceDraft });
+        else chooseField(request.fieldId);
+      }} />
+      <RecordChecks checks={riceRecordChecks(draft, selectedField, today)} title="A quick check of your rice record" />
       <section aria-labelledby="rice-field-heading"><h2 id="rice-field-heading">1. Field and crop season</h2>
         {!store.fields.length && <p><a href="#fields">Add a field in My fields first.</a></p>}
         <div className="feature-two"><label>Saved rice field<select value={draft.fieldId} onChange={e => chooseField(e.target.value)}><option value="">Choose a field</option>{store.fields.map(f => <option value={f.id} key={f.id}>{f.name}{f.archived ? " (archived)" : ""}</option>)}</select></label>

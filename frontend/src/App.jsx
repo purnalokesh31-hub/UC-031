@@ -1,5 +1,6 @@
 import { Component, useEffect, useState, lazy, Suspense } from "react";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const FarmToday = lazy(() => import("./pages/FarmToday"));
 const About = lazy(() => import("./pages/About"));
 const DiseaseScan = lazy(() => import("./pages/DiseaseScan"));
 import Navbar from "./components/Navbar";
@@ -10,8 +11,8 @@ const AnalysisHistory = lazy(() => import("./pages/AnalysisHistory"));
 const ResearchDashboard = lazy(() => import("./pages/ResearchDashboard"));
 const RiceDay60 = lazy(() => import("./pages/RiceDay60"));
 
-const PAGES = ["dashboard", "disease", "about", "fields", "history", "research", "rice"];
-const readPage = () => PAGES.includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : "dashboard";
+const PAGES = ["today", "dashboard", "disease", "about", "fields", "history", "research", "rice"];
+const readPage = () => PAGES.includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : "today";
 
 class ScreenBoundary extends Component {
   state = { failed: false };
@@ -49,6 +50,7 @@ export default function App() {
       <WorkspaceStatus />
       <div key={workspaceRevision} id="app-content" tabIndex={-1} className="app-content">
         <Suspense fallback={<p className="page-content" role="status">Loading…</p>}>
+          {visited.has("today") && <div hidden={page !== "today"} className={`page-slide-panel ${page === "today" ? "active-page" : ""}`}><ScreenBoundary><FarmToday /></ScreenBoundary></div>}
           {visited.has("dashboard") && <div hidden={page !== "dashboard"} className={`page-slide-panel ${page === "dashboard" ? "active-page" : ""}`}><ScreenBoundary><Dashboard active={page === "dashboard"} /></ScreenBoundary></div>}
           {visited.has("disease") && <div hidden={page !== "disease"} className={`page-content scan-page page-slide-panel ${page === "disease" ? "active-page" : ""}`}><ScreenBoundary><DiseaseScan /></ScreenBoundary></div>}
           {visited.has("fields") && <div hidden={page !== "fields"} className={`page-slide-panel ${page === "fields" ? "active-page" : ""}`}><ScreenBoundary><FieldNotebook /></ScreenBoundary></div>}

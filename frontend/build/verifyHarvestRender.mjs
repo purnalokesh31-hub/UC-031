@@ -18,6 +18,7 @@ try {
     harvestedArea: "1.5", areaMethod: "measured", areaEvidence: "A1", lots: [lot] };
   data.riceHarvests = [createHarvestSnapshot(draft, data.riceDay60, [], "harvest-render-test", new Date("2026-12-16T12:00:00"))];
   data.riceHarvestDraft = draft;
+  data.activities = [{id:"water-1", fieldId:data.fields[0].id, season:"Kharif", kind:"water", date:"2026-12-12", recorded:"2026-12-12T10:00:00Z", quantity:120, basis:"measured", product:"", note:"Pump meter reading", photo:""}];
   const raw = JSON.stringify(data);
   assert.equal(parseWorkspace(raw).riceHarvests.length, 1);
   globalThis.window = { localStorage: { getItem: key => key === WORKSPACE_KEY ? raw : null } };
@@ -27,6 +28,10 @@ try {
   }
   assert.ok(html.includes('value="1100"'));
   assert.ok(html.includes('value="100"'));
+  const { default: FarmToday } = await server.ssrLoadModule("/src/pages/FarmToday.jsx");
+  const today = renderToStaticMarkup(React.createElement(WorkspaceProvider, null, React.createElement(FarmToday)));
+  for (const label of ["Today on my farm","Your field timeline","Pump meter reading","120 litres","Field notebook","Cooperative overview","Move records between devices"]) assert.ok(today.includes(label), label);
+  console.log("PASS: farm dashboard, notebook, timeline and sharing tools render restored field activities.");
   console.log("PASS: actual workspace provider + rice page render restored input snapshots, linked harvest history, lot draft, calculated observed mass and withheld standardized yield.");
 } finally {
   delete globalThis.window;

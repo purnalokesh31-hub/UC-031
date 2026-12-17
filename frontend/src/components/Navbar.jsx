@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown, Sprout, BookOpen, Clock, Microscope, Camera, Info, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
+  { id: "today", label: "Today", icon: Sprout },
   { id: "dashboard", label: "Yield analysis", icon: Sprout },
   { id: "fields", label: "My fields", icon: BookOpen },
   { id: "rice", label: "Rice day 60", icon: BookOpen },
@@ -17,7 +18,7 @@ export default function Navbar({ page, setPage }) {
   const navContainerRef = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
-  const secondaryPages = [{ id: "rice", label: "Rice day 60" }, { id: "research", label: "Research" }, { id: "disease", label: "Leaf scan" }, { id: "about", label: "Method & data" }];
+  const secondaryPages = [{ id: "dashboard", label: "Yield analysis" }, { id: "rice", label: "Rice day 60" }, { id: "research", label: "Research" }, { id: "disease", label: "Leaf scan" }, { id: "about", label: "Method & data" }];
 
   useLayoutEffect(() => {
     const updatePill = () => {
@@ -51,7 +52,7 @@ export default function Navbar({ page, setPage }) {
   return (
     <>
       <nav className="topnav" aria-label="Main navigation">
-        <button type="button" className="nav-logo-wrap" onClick={() => setPage("dashboard")} aria-label="CropGuard home">
+        <button type="button" className="nav-logo-wrap" onClick={() => setPage("today")} aria-label="CropGuard home">
           <BrandMark className="brand-mark" />
           <div>
             <span className="nav-logo-text">CropGuard<span className="brand-period">.</span></span>

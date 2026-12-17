@@ -9,6 +9,7 @@ export default function Footer({ setPage }) {
       </div>
       <nav className="app-footer-links" aria-label="Footer navigation">
         <h2>Explore</h2>
+        <button type="button" onClick={() => setPage("today")}>Today on my farm</button>
         <button type="button" onClick={() => setPage("dashboard")}>Yield analysis</button>
         <button type="button" onClick={() => setPage("fields")}>My fields</button>
         <button type="button" onClick={() => setPage("disease")}>Leaf scan</button>

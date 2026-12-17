@@ -65,3 +65,15 @@ corrections in validated backups. Calculate descriptive observed-basis yield onl
 when whole-plot quantities and completion support it; do not invent moisture or
 milling conversions or certify model validation. Verify calculations, references,
 recovery, build and browser behavior where available. No model promotion.
+
+## Farmer daily workflow (authorized)
+
+Implement Today on my farm as the default landing screen, derived from saved
+field/crop dates and record completeness. Provide a per-field dated timeline using
+existing input/application/analysis/harvest evidence without double-counting
+corrected events or assuming harvest dates. Add live, actionable plain-language
+record checks to rice and harvest forms. Keep hard validation, unknown values,
+drafts and correction history. Use local calendar dates, show reasons for tasks,
+and offer targeted navigation without replacing drafts silently. No agronomic
+prescriptions, inferred crop health or model promotion. Verify rules and rendering;
+attempt browser layout/workflow checks and report unavailable verification honestly.

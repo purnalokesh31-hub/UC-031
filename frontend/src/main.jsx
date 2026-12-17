@@ -9,6 +9,7 @@ import "./features.css";
 import "./journey.css";
 import "./rice.css";
 import "./navigation.css";
+import "./farmToday.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import RecordChecks from "./RecordChecks";
+import CollectionRequest from "./CollectionRequest";
+import { harvestRecordChecks } from "../lib/farmInsights";
 import { downloadJSON, newId, useWorkspace } from "../lib/WorkspaceStore";
 import { localDate } from "../lib/riceDay60";
 import { HARVEST_OPTIONS, createHarvestSnapshot, harvestSummary, newHarvestDraft, newHarvestLot } from "../lib/riceHarvest";
@@ -20,13 +23,21 @@ function Summary({ draft, snapshot }) {
   </div>;
 }
 export default function RiceHarvest() {
-  const { store, update, storageError } = useWorkspace();
+  const { store, update, storageError, collectionRequest } = useWorkspace();
   const [draft, setDraft] = useState(() => store.riceHarvestDraft || newHarvestDraft());
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [viewId, setViewId] = useState(null);
   const snapshot = store.riceDay60.find(r => r.id === draft.snapshotId);
   const today = localDate();
+  const request = collectionRequest?.kind === "harvest" ? collectionRequest : null;
+  const requestedRecord = request && store.riceHarvests.find(r => r.id === request.recordId);
+  const requestedSnapshot = request && store.riceDay60.find(r => r.id === (requestedRecord?.inputs.snapshotId || request.snapshotId));
+  useEffect(() => {
+    if (!request) return;
+    const frame = requestAnimationFrame(() => document.getElementById("harvest-heading")?.scrollIntoView({ block: "start", behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [request?.id]);
   const persist = next => { setDraft(next); update(() => ({ riceHarvestDraft: next })); setError(""); setNotice(""); };
   const set = (key, value) => persist({ ...draft, [key]: value });
   const lotSet = (id, key, value) => persist({ ...draft, lots: draft.lots.map(l => l.id === id ? { ...l, [key]: value } : l) });
@@ -49,6 +60,12 @@ export default function RiceHarvest() {
   return <section className="rice-harvest" aria-labelledby="harvest-heading">
     <header className="feature-page-heading"><div><p className="dashboard-eyebrow">MEASURED FOLLOW-UP</p><h2 id="harvest-heading">Record the rice harvest</h2><p>Link weights and measurement evidence to the exact input snapshot. No model is retrained from these records.</p></div></header>
     <form className="feature-card feature-form" aria-label="Linked rice harvest" onSubmit={save} noValidate>
+      <CollectionRequest request={request} name={requestedSnapshot?.fieldSnapshot.name || "this harvest"} hasDraft={!!draft.snapshotId} onOpen={() => {
+        if (requestedRecord) persist({ ...JSON.parse(JSON.stringify(requestedRecord.inputs)), amendsRecordId: requestedRecord.id, correctionReason: "" });
+        else if (store.riceHarvestDraft?.snapshotId === requestedSnapshot?.id) persist(store.riceHarvestDraft);
+        else if (requestedSnapshot) persist({ ...newHarvestDraft(), snapshotId: requestedSnapshot.id, studyPlotId: requestedSnapshot.inputs.studyPlotId || "" });
+      }} />
+      <RecordChecks checks={harvestRecordChecks(draft, snapshot, today)} title="A quick check of your harvest record" />
       <label>Day-60 snapshot for this harvest<select value={draft.snapshotId} disabled={!!draft.amendsRecordId} onChange={e => {
         const selected = store.riceDay60.find(r => r.id === e.target.value);
         persist({ ...newHarvestDraft(), snapshotId: e.target.value, studyPlotId: selected?.inputs.studyPlotId || "" });

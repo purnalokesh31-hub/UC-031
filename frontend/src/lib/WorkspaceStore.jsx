@@ -22,6 +22,11 @@ export function WorkspaceProvider({ children }) {
   const [online, setOnline] = useState(navigator.onLine);
   const [offlineStatus, setOfflineStatus] = useState(() => window.cropguardOfflineStatus || "Preparing offline screens…");
   const [restoreRequest, setRestoreRequest] = useState(null);
+  const [collectionRequest, setCollectionRequest] = useState(null);
+  const openCollection = useCallback(request => {
+    setCollectionRequest({ ...request, id: newId() });
+    window.location.hash = "rice";
+  }, []);
   const [savedAt, setSavedAt] = useState(null);
   const [location, setLocation] = useState({ status: "locating", coordinates: null, accuracy: null });
   const locationRequest = useRef(0);
@@ -113,6 +118,7 @@ export function WorkspaceProvider({ children }) {
       setStorageError(null);
       setSavedAt(new Date());
       setRestoreRequest(null);
+      setCollectionRequest(null);
       // Remount forms/results so a pre-import draft cannot overwrite the restore.
       setWorkspaceRevision(value => value + 1);
       return { success: true, count: { fields: data.fields.length, history: data.history.length, harvests: data.harvests.length, rice: data.riceDay60.length, riceHarvests: data.riceHarvests.length } };
@@ -120,7 +126,7 @@ export function WorkspaceProvider({ children }) {
       return { success: false, error: err.message || "Could not parse JSON backup file." };
     }
   }, []);
-  return <Context.Provider value={{ store, update, online, offlineStatus, restore, restoreRequest, storageError, savedAt, location, requestLocation, importBackup, workspaceRevision, recoveryRaw }}>
+  return <Context.Provider value={{ store, update, online, offlineStatus, restore, restoreRequest, collectionRequest, openCollection, storageError, savedAt, location, requestLocation, importBackup, workspaceRevision, recoveryRaw }}>
     {children}
   </Context.Provider>;
 }

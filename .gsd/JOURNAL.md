@@ -357,3 +357,5 @@ Final harvest verification: production build completed successfully (1,967 modul
 22 emitted assets). All 22 assets are present in the generated offline precache.
 `npm test`: 35/35 pass; `node build/verifyHarvestRender.mjs`: PASS. Scoped diff
 whitespace check passed. The interactive browser limitation remains as stated.
+
+2026-12-17: Implemented daily field workflows and the expanded local farmer notebook. All 52 frontend tests passed. SSR verified restored farm activity and linked harvest inputs through WorkspaceProvider. Local preview HTTP 200. Phone voice, photo, calendar import, file synchronization and live forecast interaction await device testing.
