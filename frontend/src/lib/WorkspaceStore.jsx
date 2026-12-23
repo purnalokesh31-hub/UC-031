@@ -179,7 +179,7 @@ export function WorkspaceStatus() {
 
   return <aside className="workspace-save-status" aria-live="polite">
     <span>{storageError ? "Changes are in memory · export before closing" : !online ? "Offline · drafts remain on this device. Reconnect, then select Analyze yield." : savedAt ? "Saved on this device" : "Workspace stored on this device"}</span>
-    <details className="workspace-utilities"><summary>Location & backup</summary><div className="workspace-backup-controls">
+    <details className="workspace-utilities" id="workspace-backup-panel"><summary>Location & backup</summary><div className="workspace-backup-controls">
       <span className="workspace-location-status" role="status">{locationMessage}{["denied", "unavailable"].includes(location.status) && <button type="button" onClick={requestLocation}>Try again</button>}</span>
       <span role="status">{offlineStatus}</span>
       <button type="button" onClick={() => downloadJSON(store, "cropguard-workspace-backup.json")}>Export backup</button>

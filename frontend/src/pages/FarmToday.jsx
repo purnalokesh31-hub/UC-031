@@ -49,12 +49,36 @@ export default function FarmToday() {
     });
   };
   return <main className="page-content farm-today">
-    <header className="farm-today-heading"><div><p className="farm-date"><CalendarDays size={16} />{prettyDate(today)}</p><h1>Today on my farm</h1><p>{overview.fields.length} active fields · {overview.tasks.length} open tasks</p></div><a className="btn-ghost" href="#fields">Manage my fields <ArrowRight size={16} /></a></header>
+    <header className="farm-today-heading">
+      <div><p className="farm-date"><CalendarDays size={16} />{prettyDate(today)}</p>
+        <h1>Today on my farm</h1>
+      </div>
+      <div className="farm-day-summary">
+        {overview.fields.length > 0 ? <>
+          <dl><div><dt>Active fields</dt><dd>{overview.fields.length}</dd></div><div><dt>Open tasks</dt><dd>{overview.tasks.length}</dd></div></dl>
+          {store.fields.some(f => !f.archived) && <button className="btn-primary" onClick={() => {
+            if (!store.fields.some(f => f.id === selectedTimeline && !f.archived)) setTimelineFieldId(store.fields.find(f => !f.archived).id);
+            setSection("notebook");
+          }}>Record field work <ArrowRight size={17} /></button>}
+          <a href="#fields">Manage my fields</a>
+        </> : <>
+          <h2>{allFields.length ? "Restore an archived field" : "Start with your first field"}</h2>
+          <p>{allFields.length ? "Restore a field to see its next tasks here." : "Enter your field’s name and area to start a notebook for the season."}</p>
+          <a href="#fields" className="btn-primary">{allFields.length ? "Manage my fields" : "Add my first field"} <ArrowRight size={17} /></a>
+        </>}
+      </div>
+    </header>
     <nav aria-label="Farm workspace" className="farm-sections">{[
       ["overview","Overview",Sprout],["notebook","Field notebook",ClipboardCheck],["timeline","Timeline",History],["tools","Farm tools",CalendarDays]
     ].map(([key,label,Icon]) => <button type="button" key={key} aria-current={section === key ? "page" : undefined} onClick={() => setSection(key)}><Icon size={18} aria-hidden="true" />{label}</button>)}</nav>
     <div hidden={section !== "overview"}>
-    {!overview.fields.length && <section className="feature-card farm-empty"><h2>{allFields.length ? "No active fields to follow" : "Start with your first field"}</h2><p>{allFields.length ? "Your archived fields are still available in the timeline. Restore a field in My fields to include it in daily tasks." : "Give it a name you recognise and its area. Your own crop dates will help us show the next recordkeeping step."}</p><a href="#fields" className="btn-primary">{allFields.length ? "Manage my fields" : "Add my first field"} <ArrowRight size={17} /></a></section>}
+    {!overview.fields.length && <section className="feature-card restore-entry">
+      <History aria-hidden="true" size={22} /><div><h2>Already have a backup?</h2><p>Bring your field records over from another browser or device.</p></div>
+      <button className="btn-ghost" onClick={() => {
+        const panel = document.getElementById("workspace-backup-panel");
+        if (panel) { panel.open = true; panel.querySelector("summary")?.focus(); panel.scrollIntoView({block:"center"}); }
+      }}>Open backup tools <ArrowRight size={16} /></button>
+    </section>}
     {!!overview.fields.length && <>
       <div className="farm-section-heading"><div><h2>Your next steps</h2><p>Based on saved records. No harvest date or fertilizer advice is guessed.</p></div><label>Show tasks for<select value={selectedFilter} onChange={e => { setFieldId(e.target.value); setAllTasks(false); }}><option value="">All active fields</option>{overview.fields.map(c => <option key={c.field.id} value={c.field.id}>{c.field.name}</option>)}</select></label></div>
       <section aria-label="Your next farm tasks" className="farm-task-list">
